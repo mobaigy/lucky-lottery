@@ -3,7 +3,6 @@ package main
 import (
 	"flag"
 	"github.com/bitstormhub/bitstorm/lotterysvr/internal/conf"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/task"
 	"github.com/bitstormhub/bitstorm/pkg/middlewares/discovery"
 	"github.com/bitstormhub/bitstorm/pkg/middlewares/log"
 	"os"
@@ -20,7 +19,7 @@ import (
 // go build -ldflags "-X main.Version=x.y.z"
 var (
 	// Name is the name of the compiled software.
-	Name string = "lottery-svr"
+	Name string = "lotterysvr"
 	// Version is the version of the compiled software.
 	Version string
 	// flagconf is the config flag.
@@ -34,7 +33,7 @@ func init() {
 
 }
 
-func newApp(gs *grpc.Server, hs *http.Server, ts *task.TaskServer) *kratos.App {
+func newApp(gs *grpc.Server, hs *http.Server) *kratos.App {
 	// new reg with etcd client
 	reg := discovery.GetRegistrar()
 	return kratos.New(
@@ -45,7 +44,6 @@ func newApp(gs *grpc.Server, hs *http.Server, ts *task.TaskServer) *kratos.App {
 		kratos.Server(
 			gs,
 			hs,
-			ts,
 		),
 		kratos.Registrar(reg.Reg),
 	)
@@ -69,7 +67,7 @@ func main() {
 		panic(err)
 	}
 
-	InitSource(bc.GetLog())
+	InitSource(&bc)
 	app, cleanup, err := wireApp(bc.GetServer(), bc.GetData())
 	if err != nil {
 		panic(err)
@@ -82,12 +80,13 @@ func main() {
 	}
 }
 
-func InitSource(c *conf.Log) {
+func InitSource(c *conf.Bootstrap) {
+	l := c.GetLog()
 	// 初始化日志
-	log.Init(log.WithLogLevel(c.GetLevel()),
-		log.WithFileName(c.GetFilename()),
-		log.WithMaxSize(c.GetMaxSize()),
-		log.WithMaxBackups(c.GetMaxBackups()),
-		log.WithLogPath(c.GetLogPath()),
-		log.WithConsole(c.GetConsole()))
+	log.Init(log.WithLogLevel(l.GetLevel()),
+		log.WithFileName(l.GetFilename()),
+		log.WithMaxSize(l.GetMaxSize()),
+		log.WithMaxBackups(l.GetMaxBackups()),
+		log.WithLogPath(l.GetLogPath()),
+		log.WithConsole(l.GetConsole()))
 }

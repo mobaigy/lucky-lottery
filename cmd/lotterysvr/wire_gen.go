@@ -13,7 +13,7 @@ import (
 	"github.com/bitstormhub/bitstorm/lotterysvr/internal/interfaces"
 	"github.com/bitstormhub/bitstorm/lotterysvr/internal/server"
 	"github.com/bitstormhub/bitstorm/lotterysvr/internal/service"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/task"
+	//"github.com/bitstormhub/bitstorm/lotterysvr/internal/task"
 	"github.com/go-kratos/kratos/v2"
 )
 
@@ -51,9 +51,10 @@ func wireApp(confServer *conf.Server, confData *conf.Data) (*kratos.App, func(),
 	adminService := service.NewAdminService(adminCase)
 	handler := interfaces.NewHandler(lotteryService, adminService)
 	httpServer := server.NewHTTPServer(confServer, handler)
-	jobsConf := task.NewJobsConf(confServer)
-	taskServer := task.NewTaskServer(lotteryService, jobsConf)
-	app := newApp(grpcServer, httpServer, taskServer)
+	//jobsConf := task.NewJobsConf(confServer)
+	//taskServer := task.NewTaskServer(lotteryService, jobsConf)
+	// app := newApp(grpcServer, httpServer, taskServer)
+	app := newApp(grpcServer, httpServer)
 	return app, func() {
 	}, nil
 }

@@ -10,6 +10,7 @@ message Bootstrap {
   Data data = 2;
   Micro micro = 3;
   Log log = 4;
+  int64 machine_id = 5;
 }
 
 message Server {
@@ -25,7 +26,6 @@ message Server {
   }
   HTTP http = 1;
   GRPC grpc = 2;
-  repeated TaskConf task = 3;
 }
 
 message Data {
@@ -44,8 +44,10 @@ message Data {
     string password = 2;
     int32 db = 3;
     int32 pool_size = 4;
-    google.protobuf.Duration read_timeout = 5;
-    google.protobuf.Duration write_timeout = 6;
+    int64 bloom_filter_size = 5;
+    double error_rate = 6;
+    google.protobuf.Duration read_timeout = 7;
+    google.protobuf.Duration write_timeout = 8;
   }
   Database database = 1;
   Redis redis = 2;
@@ -68,9 +70,4 @@ message Log {
   string level = 4;
   string log_path = 5;
   string filename = 6;
-}
-
-message TaskConf {
-  string name = 1;
-  int64 time = 2;
 }
