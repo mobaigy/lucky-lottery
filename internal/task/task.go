@@ -4,82 +4,63 @@ import (
 	"context"
 	"github.com/bitstormhub/bitstorm/lotterysvr/internal/conf"
 	"github.com/bitstormhub/bitstorm/lotterysvr/internal/service"
-	"github.com/go-co-op/gocron"
 	"github.com/google/wire"
 	"time"
 )
 
 // ProviderSet is service providers.
-var ProviderSet = wire.NewSet(NewTaskServer, NewJobsConf)
+var ProviderSet = wire.NewSet(NewTaskServer)
 
 type TaskServer struct {
-	// 需要修改成自己的service
+	// 需要什么service, 就修改成自己的service
 	service   *service.LotteryService
-	scheduler *gocron.Scheduler
-	jobs      Jobs
-	conf      JobsConf
-}
-
-type job func()
-type JobConf struct {
-	name string
-	time int
-}
-
-type Jobs *[]job
-type JobsConf *[]JobConf
-
-func NewJobsConf(c *conf.Server) JobsConf {
-	var jobsConf JobsConf = new([]JobConf)
-	for _, task := range c.GetTask() {
-		jobConf := JobConf{
-			name: task.Name,
-			time: int(task.Time),
-		}
-		*jobsConf = append(*jobsConf, jobConf)
-	}
-
-	return jobsConf
-}
-
-func (t *TaskServer) Start(ctx context.Context) error {
-	for i, job := range *t.jobs {
-		name, time := (*t.conf)[i].name, (*t.conf)[i].time
-		_, err := t.scheduler.Name(name).Every(time).Minute().Do(job)
-		if err != nil {
-			return err
-		}
-	}
-
-	t.scheduler.StartBlocking()
-	return nil
+	scheduler *TaskScheduler
 }
 
 func (t *TaskServer) Stop(ctx context.Context) error {
-	t.scheduler.StopBlockingChan()
+	t.scheduler.Stop()
 	return nil
 }
 
-func newJobs(jobs ...job) Jobs {
-	return &jobs
+// 添加Job方法
+func (t *TaskServer) NewJobs() []Job {
+	return []Job{t.job1}
 }
 
-func NewTaskServer(s *service.LotteryService, jobsConf JobsConf) *TaskServer {
+// 注入对应service
+func NewTaskServer(s *service.LotteryService, c *conf.Server) *TaskServer {
+	t := &TaskServer{
+		service: s,
+	}
+	conf := c.GetTask()
+	t.scheduler = NewScheduler(conf.GetAddr(), NewTasks(conf, t.NewJobs()))
 
-	scheduler := gocron.NewScheduler(time.Local)
-	ts := &TaskServer{
-		service:   s,
-		conf:      jobsConf,
-		scheduler: scheduler,
+	return t
+}
+func NewTasks(c *conf.Server_TASK, jobs []Job) []*Task {
+	var tasks []*Task
+	for i, job := range jobs {
+		tasks = append(tasks, &Task{
+			Name:     c.Tasks[i].Name,
+			Type:     c.Tasks[i].Type,
+			Schedule: c.Tasks[i].Schedule,
+			Handler:  job,
+		})
 	}
 
-	// 修改，添加job
-	ts.jobs = newJobs(ts.job1)
-	return ts
+	return tasks
 }
 
 func (t *TaskServer) job1() {
 	t.service.CronJobResetIPLotteryNumsTask()
+	// next := utils.NextDayTime()
+	next := time.Now().Add(5 * time.Second)
+	t.scheduler.AddTask(Task{
+		Name:     "job1",
+		Type:     "once",
+		NextTime: next,
+		Handler:  t.job1,
+	})
 }
 
 func (t *TaskServer) job2() {

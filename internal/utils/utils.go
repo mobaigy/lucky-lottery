@@ -154,6 +154,13 @@ func NextDayDuration() time.Duration {
 	return next.Sub(time.Now())
 }
 
+func NextDayTime() time.Time {
+	year, month, day := time.Now().Add(time.Hour * 24).Date()
+	var sysTimeLocation, _ = time.LoadLocation("Asia/Shanghai")
+	next := time.Date(year, month, day, 0, 0, 0, 0, sysTimeLocation)
+	return next
+}
+
 // isLittleEndian 判断当前系统中的字节序类型是否是小端字节序
 func isLittleEndian() bool {
 	var i int = 0x1

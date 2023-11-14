@@ -1,2 +1,0 @@
-2023-11-13T23:35:07.211+0800	INFO	log/gormlog.go:39	caller is db.go:102
-2023-11-13T23:35:07.212+0800	ERROR	log/gormlog.go:39	Trace-ID:, failed to initialize database, got error dial tcp 127.0.0.1:3306: connect: connection refused

@@ -142,6 +142,7 @@ func (r *lotteryTimesRepo) ResetIPLotteryNums() {
 			log.Errorf("ResetIPLotteryNums err:%v", err)
 		}
 	}
+	log.Infof("重置所有的IP抽奖次数完成！！！")
 }
 
 func (r *lotteryTimesRepo) ResetUserLotteryNums() {

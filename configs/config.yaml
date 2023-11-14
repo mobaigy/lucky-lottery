@@ -6,14 +6,21 @@ server:
     addr: 0.0.0.0:10081
     timeout: 1s
   task:
-    - name: job1
-      time: 10 # 秒为单位
-    - name: job2
-      time: 10
-    - name: job3
-      time: 5
-    - name: job2
-      time: 1
+    addr:
+    tasks:
+      - name: job1
+        type: "once"
+        #schedule: "5s" # "5s" "5m" "5h" "5h5m5s"
+      - name: job2
+        type: "once"
+      - name: job3
+        type: "once"
+      - name: job4
+        type: "once"
+#      - name: job2
+#        type: "cron"
+#        schedule: "@every 5s"
+  #        schedule: "*/5 * * * *"
 
 data:
   database:
@@ -34,9 +41,9 @@ data:
     read_timeout: 2s
     write_timeout: 2s
 
-micro:
-  lb:
-    addr: 127.0.0.1:2379
+#micro:
+#  lb:
+#    addr: 127.0.0.1:2379
 
 log:
   level: info

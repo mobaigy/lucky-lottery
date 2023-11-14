@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"github.com/bitstormhub/bitstorm/lotterysvr/internal/conf"
+	"github.com/bitstormhub/bitstorm/lotterysvr/internal/task"
 	"github.com/bitstormhub/bitstorm/pkg/middlewares/discovery"
 	"github.com/bitstormhub/bitstorm/pkg/middlewares/log"
 	"os"
@@ -33,7 +34,7 @@ func init() {
 
 }
 
-func newApp(gs *grpc.Server, hs *http.Server) *kratos.App {
+func newApp(gs *grpc.Server, hs *http.Server, ts *task.TaskServer) *kratos.App {
 	// new reg with etcd client
 	reg := discovery.GetRegistrar()
 	return kratos.New(
@@ -44,6 +45,7 @@ func newApp(gs *grpc.Server, hs *http.Server) *kratos.App {
 		kratos.Server(
 			gs,
 			hs,
+			ts,
 		),
 		kratos.Registrar(reg.Reg),
 	)
