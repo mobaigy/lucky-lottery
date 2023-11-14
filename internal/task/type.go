@@ -79,7 +79,8 @@ func (t *Task) run(waitTime time.Duration) error {
 	select {
 	case <-time.After(waitTime):
 		// 先抢锁
-		err := Lock(t.Name, int64(waitTime.Seconds()))
+		locker := lock.NewRedisLock(t.Name, lock.WithExpireSeconds(int64(waitTime.Seconds())))
+		err := locker.Lock(context.Background())
 		if err != nil {
 			// 抢锁失败, 直接跳过执行, 下一轮
 			return nil
@@ -88,16 +89,14 @@ func (t *Task) run(waitTime time.Duration) error {
 			panic(fmt.Sprintf("请检查%s任务%s的Handler是否为空", t.Type, t.Name))
 		}
 		t.Handler()
+		if t.Type == Once {
+			locker.Unlock(context.Background())
+		}
 	case <-ctx.Done():
 		// 终止
 		return ctx.Err()
 	}
 	return nil
-}
-
-func Lock(key string, expireTime int64) error {
-	locker := lock.NewRedisLock(key, lock.WithExpireSeconds(expireTime))
-	return locker.Lock(context.Background())
 }
 
 func (t *Task) cron() {

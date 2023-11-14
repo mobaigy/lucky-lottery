@@ -36,7 +36,7 @@ data:
   redis:
     addr: 192.168.5.52:6379
     password: "123456"
-    db: 0
+    db: 8
     pool_size: 20
     read_timeout: 2s
     write_timeout: 2s
