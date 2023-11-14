@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/bitstormhub/bitstorm/lotterysvr/internal/conf"
 	"github.com/bitstormhub/bitstorm/lotterysvr/internal/service"
+	"github.com/bitstormhub/bitstorm/lotterysvr/internal/utils"
 	"github.com/google/wire"
 	"time"
 )
@@ -22,12 +23,12 @@ func (t *TaskServer) Stop(ctx context.Context) error {
 	return nil
 }
 
-// 添加Job方法
+// NewJobs 添加Job方法
 func (t *TaskServer) NewJobs() []Job {
-	return []Job{t.job1}
+	return []Job{t.job1, t.job2, t.job3, t.job4}
 }
 
-// 注入对应service
+// NewTaskServer 注入对应service
 func NewTaskServer(s *service.LotteryService, c *conf.Server) *TaskServer {
 	t := &TaskServer{
 		service: s,
@@ -53,8 +54,7 @@ func NewTasks(c *conf.Server_TASK, jobs []Job) []*Task {
 
 func (t *TaskServer) job1() {
 	t.service.CronJobResetIPLotteryNumsTask()
-	// next := utils.NextDayTime()
-	next := time.Now().Add(5 * time.Second)
+	next := utils.NextDayTime()
 	t.scheduler.AddTask(Task{
 		Name:     "job1",
 		Type:     "once",
@@ -65,12 +65,33 @@ func (t *TaskServer) job1() {
 
 func (t *TaskServer) job2() {
 	t.service.CronJobResetUserLotteryNumsTask()
+	next := utils.NextDayTime()
+	t.scheduler.AddTask(Task{
+		Name:     "job2",
+		Type:     "once",
+		NextTime: next,
+		Handler:  t.job2,
+	})
 }
 
 func (t *TaskServer) job3() {
 	t.service.CronJobResetAllPrizePlanTask()
+	next := time.Now().Add(5 * time.Minute)
+	t.scheduler.AddTask(Task{
+		Name:     "job3",
+		Type:     "once",
+		NextTime: next,
+		Handler:  t.job3,
+	})
 }
 
 func (t *TaskServer) job4() {
 	t.service.CronJobFillAllPrizePoolTask()
+	next := time.Now().Add(1 * time.Minute)
+	t.scheduler.AddTask(Task{
+		Name:     "job4",
+		Type:     "once",
+		NextTime: next,
+		Handler:  t.job4,
+	})
 }

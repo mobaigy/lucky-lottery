@@ -41,9 +41,12 @@ data:
     read_timeout: 2s
     write_timeout: 2s
 
-#micro:
-#  lb:
-#    addr: 127.0.0.1:2379
+micro:
+  lb:
+    addr:
+      - "192.168.5.51:20000"
+      - "192.168.5.51:20002"
+      - "192.168.5.51:20004"
 
 log:
   level: info

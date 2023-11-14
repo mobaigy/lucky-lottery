@@ -91,4 +91,6 @@ func InitSource(c *conf.Bootstrap) {
 		log.WithMaxBackups(l.GetMaxBackups()),
 		log.WithLogPath(l.GetLogPath()),
 		log.WithConsole(l.GetConsole()))
+	// // 注册服务
+	discovery.NewRegistrar(c.GetMicro().GetLb().GetAddr())
 }
