@@ -13,9 +13,9 @@ type HttpResponse struct {
 }
 
 type LotteryReq struct {
-	UserID uint   `json:"user_id"`
-	Token  string `json:"token"`
-	IP     string `json:"ip"`
+	UserID   uint   `json:"user_id"`
+	UserName string `json:"user_name"`
+	IP       string `json:"ip"`
 }
 
 type AddPrizeReq struct {

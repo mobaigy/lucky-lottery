@@ -72,7 +72,7 @@ components:
                 userId:
                     type: integer
                     format: uint32
-                token:
+                userName:
                     type: string
                 ip:
                     type: string

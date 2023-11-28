@@ -28,9 +28,9 @@ func (h *Handler) LotteryV1(c *gin.Context) {
 func (h *Handler) lotteryV1(lotteryReq *LotteryReq, lotteryRsp *HttpResponse) {
 	ctx := context.WithValue(context.Background(), constant.ReqID, utils.NewUuid())
 	req := &pb.LotteryReq{
-		UserId: uint32(lotteryReq.UserID),
-		Token:  lotteryReq.Token,
-		Ip:     lotteryReq.IP,
+		UserId:   uint32(lotteryReq.UserID),
+		UserName: lotteryReq.UserName,
+		Ip:       lotteryReq.IP,
 	}
 	// 2. 验证用户今日抽奖次数
 	rsp, err := h.lotteryService.LotteryV1(ctx, req)

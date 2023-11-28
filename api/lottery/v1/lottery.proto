@@ -24,7 +24,7 @@ message CommonRspInfo {
 
 message LotteryReq {
   uint32 user_id = 1;
-  string token = 2;
+  string user_name = 2;
   string ip = 3;
 }
 

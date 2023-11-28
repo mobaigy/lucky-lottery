@@ -325,7 +325,7 @@ func (l *LotteryCase) LotteryResult(ctx context.Context, prize *LotteryPrize, ui
 		PrizeData: prize.PrizeProfile,
 		// SysCreated: time.Now(),
 		SysIp:     ip,
-		SysStatus: 0,
+		SysStatus: 1,
 	}
 
 	if err := l.resultRepo.Create(&result); err != nil {

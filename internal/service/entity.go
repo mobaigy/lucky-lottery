@@ -18,3 +18,7 @@ type ViewPrize struct {
 	DisplayOrder uint      `json:"display_order"`
 	SysStatus    uint      `json:"sys_status"`
 }
+
+type LotteryUserInfo struct {
+	UserID uint32 `json:"user_id"`
+}

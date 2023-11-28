@@ -27,13 +27,13 @@ func (l *LotteryService) LotteryV3(ctx context.Context, req *pb.LotteryReq) (*pb
 		err error
 	)
 	// 1. 根据token解析出用户信息
-	jwtClaims, err := utils.ParseJwtToken(req.Token, constant.SecretKey)
-	if err != nil || jwtClaims == nil {
-		rsp.CommonRsp.Code = int32(ErrJwtParse)
-		log.Errorf("jwt parse err, token=%s,user_id=%s\n", req.Token, req.UserId)
-		return nil, fmt.Errorf("LotteryV3|jwt parse err")
-	}
-	userID := jwtClaims.UserID
+	//jwtClaims, err := utils.ParseJwtToken(req.Token, constant.SecretKey)
+	//if err != nil || jwtClaims == nil {
+	//	rsp.CommonRsp.Code = int32(ErrJwtParse)
+	//	log.Errorf("jwt parse err, token=%s,user_id=%s\n", req.Token, req.UserId)
+	//	return nil, fmt.Errorf("LotteryV3|jwt parse err")
+	//}
+	userID := uint(req.UserId)
 	lockKey := fmt.Sprintf(constant.LotteryLockKeyPrefix+"%d", userID)
 	lock1 := lock.NewRedisLock(lockKey, lock.WithExpireSeconds(5), lock.WithWatchDogMode())
 
@@ -167,7 +167,7 @@ func (l *LotteryService) LotteryV3(ctx context.Context, req *pb.LotteryReq) (*pb
 	}
 
 	// 9 记录中奖纪录
-	if err := l.lotteryCase.LotteryResult(ctx, prize, userID, jwtClaims.UserName, req.Ip, prizeCode); err != nil {
+	if err := l.lotteryCase.LotteryResult(ctx, prize, userID, req.UserName, req.Ip, prizeCode); err != nil {
 		rsp.CommonRsp.Code = int32(ErrInternalServer)
 		log.InfoContextf(ctx, "LotteryHandler|PrizeCouponDiff:%v", err)
 		return nil, fmt.Errorf("LotteryV3|LotteryResult err")
@@ -177,7 +177,7 @@ func (l *LotteryService) LotteryV3(ctx context.Context, req *pb.LotteryReq) (*pb
 	if prize.PrizeType == constant.PrizeTypeEntityLarge {
 		lotteryUserInfo := biz.LotteryUserInfo{
 			UserID:   userID,
-			UserName: jwtClaims.UserName,
+			UserName: req.UserName,
 			IP:       req.Ip,
 		}
 		if err := l.lotteryCase.PrizeLargeBlackLimit(ctx, blackUserInfo, blackIpInfo, &lotteryUserInfo); err != nil {
