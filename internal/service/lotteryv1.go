@@ -33,6 +33,7 @@ func (l *LotteryService) LotteryV1(ctx context.Context, req *pb.LotteryReq) (*pb
 	//	log.Errorf("jwt parse err, token=%s,user_id=%s\n", req.Token, req.UserId)
 	//	return nil, fmt.Errorf("LotteryV1|jwt parse err")
 	//}
+	log.Infof("LotteryV1|req====%+v", req)
 	userID := uint(req.UserId)
 	lockKey := fmt.Sprintf(constant.LotteryLockKeyPrefix+"%d", userID)
 	lock1 := lock.NewRedisLock(lockKey, lock.WithExpireSeconds(5), lock.WithWatchDogMode())
@@ -175,5 +176,5 @@ func (l *LotteryService) LotteryV1(ctx context.Context, req *pb.LotteryReq) (*pb
 		}
 	}
 
-	return nil, nil
+	return rsp, nil
 }

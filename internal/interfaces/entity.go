@@ -23,6 +23,15 @@ type AddPrizeReq struct {
 	Prize  *biz.ViewPrize `json:"prize"`
 }
 
+type AddPrizeListReq struct {
+	UserID    uint             `json:"user_id"`
+	PrizeList []*biz.ViewPrize `json:"prize_list"`
+}
+
+type ClearPrizeReq struct {
+	UserID uint `json:"user_id"`
+}
+
 type ImportCouponReq struct {
 	UserID     uint                `json:"user_id"`
 	CouponInfo *biz.ViewCouponInfo `json:"coupon"`

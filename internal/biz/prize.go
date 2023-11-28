@@ -37,8 +37,10 @@ type PrizeRepo interface {
 	CountAll() (int64, error)
 	CountAllWithCache() (int64, error)
 	Create(prize *Prize) error
+	CreateInBatches(prizeList []Prize) error
 	CreateWithCache(prize *Prize) error
 	Delete(id uint) error
+	DeleteAll() error
 	DeleteWithCache(id uint) error
 	Update(prize *Prize, cols ...string) error
 	UpdateWithCache(prize *Prize, cols ...string) error

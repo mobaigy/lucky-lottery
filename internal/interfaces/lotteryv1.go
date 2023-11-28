@@ -21,6 +21,7 @@ func (h *Handler) LotteryV1(c *gin.Context) {
 		c.JSON(http.StatusOK, rsp)
 		return
 	}
+	log.Infof("LotteryV1|Handler|req=====%+v", req)
 	h.lotteryV1(&req, &rsp)
 	c.JSON(http.StatusOK, rsp)
 }

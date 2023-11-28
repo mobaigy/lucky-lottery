@@ -22,7 +22,7 @@ const (
 )
 
 var errMsgDic = map[ErrCode]string{
-	Success:             "ok",
+	Success:             "success",
 	ErrInternalServer:   "internal server error",
 	ErrInputInvalid:     "input invalid",
 	ErrShouldBind:       "should bind failed",

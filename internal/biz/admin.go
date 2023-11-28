@@ -149,6 +149,47 @@ func (a *AdminCase) AddPrize(ctx context.Context, viewPrize *ViewPrize) error {
 	return nil
 }
 
+// AddPrizeList 新增奖品列表
+func (a *AdminCase) AddPrizeList(ctx context.Context, viewPrizeList []*ViewPrize) error {
+	defer func() {
+		if err := recover(); err != nil {
+			fmt.Printf("AddPrize panic%v\n", err)
+		}
+	}()
+	prizeList := make([]Prize, 0)
+	for _, viewPrize := range viewPrizeList {
+		prize := Prize{
+			Title:        viewPrize.Title,
+			PrizeNum:     viewPrize.PrizeNum,
+			LeftNum:      viewPrize.PrizeNum,
+			PrizeCode:    viewPrize.PrizeCode,
+			PrizeTime:    viewPrize.PrizeTime,
+			Img:          viewPrize.Img,
+			DisplayOrder: viewPrize.DisplayOrder,
+			PrizeType:    viewPrize.PrizeType,
+			BeginTime:    viewPrize.BeginTime,
+			EndTime:      viewPrize.EndTime,
+			PrizePlan:    viewPrize.PrizePlan,
+			SysStatus:    1,
+		}
+		prizeList = append(prizeList, prize)
+	}
+	// 因为奖品是全量string缓存，新增奖品之后缓存有变动，所有要更新
+	if err := a.prizeRepo.CreateInBatches(prizeList); err != nil {
+		log.ErrorContextf(ctx, "adminCase|AddPrizeList err:%v", err)
+		return fmt.Errorf("adminCase|AddPrizeList:%v", err)
+	}
+	return nil
+}
+
+func (a *AdminCase) ClearPrize(ctx context.Context) error {
+	if err := a.prizeRepo.DeleteAll(); err != nil {
+		log.ErrorContextf(ctx, "adminCase|ClearPrize err:%v", err)
+		return fmt.Errorf("adminCase|ClearPrize:%v", err)
+	}
+	return nil
+}
+
 // AddPrizeWithPool 带奖品池的新增奖品实现
 func (a *AdminCase) AddPrizeWithPool(ctx context.Context, viewPrize *ViewPrize) error {
 	prize := Prize{

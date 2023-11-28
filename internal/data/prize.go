@@ -107,6 +107,15 @@ func (r *prizeRepo) Create(prize *biz.Prize) error {
 	return nil
 }
 
+func (r *prizeRepo) CreateInBatches(prizeList []biz.Prize) error {
+	db := r.data.db
+	err := db.Model(&biz.Prize{}).Create(&prizeList).Error
+	if err != nil {
+		return fmt.Errorf("prizeRepo|Create:%v", err)
+	}
+	return nil
+}
+
 func (r *prizeRepo) CreateWithCache(prize *biz.Prize) error {
 	if err := r.UpdateByCache(prize); err != nil {
 		return fmt.Errorf("prizeRepo|CreateWithCache:%v", err)
@@ -119,6 +128,14 @@ func (r *prizeRepo) Delete(id uint) error {
 	prize := &biz.Prize{Id: id}
 	if err := db.Model(&biz.Prize{}).Delete(prize).Error; err != nil {
 		return fmt.Errorf("prizeRepo|Delete:%v", err)
+	}
+	return nil
+}
+
+func (r *prizeRepo) DeleteAll() error {
+	db := r.data.db
+	if err := db.Exec("DELETE FROM t_prize").Error; err != nil {
+		return fmt.Errorf("prizeRepo|DeleteAll:%v", err)
 	}
 	return nil
 }
