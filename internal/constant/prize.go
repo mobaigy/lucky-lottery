@@ -1,9 +1,9 @@
 package constant
 
 const (
-	UserPrizeMax = 3000   // 用户每天最多抽奖次数
-	IpPrizeMax   = 30000  // 同一个IP每天最多抽奖次数
-	IpLimitMax   = 300000 // 同一个IP每天最多抽奖次数
+	UserPrizeMax = 20    // 用户每天最多抽奖次数
+	IpPrizeMax   = 30000 // 同一个IP每天最多抽奖次数
+	IpLimitMax   = 3000  // 同一个IP每天最多抽奖次数
 )
 
 const (
