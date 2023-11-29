@@ -135,6 +135,44 @@ func TestImportCoupon(t *testing.T) {
 	t.Logf("rsp=%v\n", resp.Body)
 }
 
+func TestImportCouponWithCache(t *testing.T) {
+	codeStr := ""
+	for i := 1; i <= 50; i++ {
+		code := "coupon_code00000"
+		if i < 10 {
+			code = code + "0" + strconv.Itoa(i) + "\n"
+		} else {
+			code = code + strconv.Itoa(i) + "\n"
+		}
+		codeStr = codeStr + code
+	}
+	couponCode := strings.Trim(codeStr, "\n")
+	couponInfo := biz.ViewCouponInfo{
+		PrizeId:    65,
+		Code:       couponCode,
+		SysCreated: time.Time{},
+		SysUpdated: time.Time{},
+		SysStatus:  1, // 正常
+	}
+	importCouponReq := ImportCouponReq{
+		UserID:     1,
+		CouponInfo: &couponInfo,
+	}
+	bytesData, err := json.Marshal(&importCouponReq)
+	if err != nil {
+		t.Errorf("Error marshalling:%v", err)
+	}
+	t.Logf("req json = %s\n", string(bytesData))
+	req, _ := http.NewRequest("POST", "http://localhost:10080/admin/import_coupon_cache", bytes.NewReader(bytesData))
+	req.Header.Add("Content-Type", "application/json")
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	if err != nil {
+		t.Errorf("import coupon http request err:%v\n", err)
+	}
+	t.Logf("rsp=%v\n", resp.Body)
+}
+
 func TestLotteryV1(t *testing.T) {
 	lotteryReq := LotteryReq{
 		UserID:   1,
@@ -146,6 +184,28 @@ func TestLotteryV1(t *testing.T) {
 		t.Errorf("Error marshalling:%v", err)
 	}
 	req, _ := http.NewRequest("POST", "http://localhost:10080/lottery/v1/get_lucky", bytes.NewReader(bytesData))
+	req.Header.Add("Content-Type", "application/json")
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	body, _ := io.ReadAll(resp.Body)
+	bodystr := string(body)
+	if err != nil {
+		t.Errorf("lotteryv1 http request err:%v\n", err)
+	}
+	t.Logf("rspStr=%s\n", bodystr)
+}
+
+func TestLotteryV2(t *testing.T) {
+	lotteryReq := LotteryReq{
+		UserID:   1,
+		UserName: "lisi",
+		IP:       "192.168.9.10",
+	}
+	bytesData, err := json.Marshal(&lotteryReq)
+	if err != nil {
+		t.Errorf("Error marshalling:%v", err)
+	}
+	req, _ := http.NewRequest("POST", "http://localhost:10080/lottery/v2/get_lucky", bytes.NewReader(bytesData))
 	req.Header.Add("Content-Type", "application/json")
 	client := &http.Client{}
 	resp, err := client.Do(req)

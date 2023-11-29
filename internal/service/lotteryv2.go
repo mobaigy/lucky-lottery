@@ -54,7 +54,7 @@ func (l *LotteryService) LotteryV2(ctx context.Context, req *pb.LotteryReq) (*pb
 	}
 	if !ok {
 		rsp.CommonRsp.Code = int32(ErrUserLimitInvalid)
-		//log.InfoContextf(ctx, "LotteryHandler|CheckUserDayLotteryTimes:%v", err)
+		log.InfoContextf(ctx, "LotteryHandler|CheckUserDayLotteryTimes:%v", err)
 		return rsp, nil
 	}
 
@@ -62,7 +62,7 @@ func (l *LotteryService) LotteryV2(ctx context.Context, req *pb.LotteryReq) (*pb
 	ipDayLotteryTimes := l.limitCase.CheckIPLimit(ctx, req.Ip)
 	if ipDayLotteryTimes > constant.IpLimitMax {
 		rsp.CommonRsp.Code = int32(ErrIPLimitInvalid)
-		//log.InfoContextf(ctx, "LotteryHandler|CheckUserDayLotteryTimes:%v", err)
+		log.InfoContextf(ctx, "LotteryHandler|CheckUserDayLotteryTimes:%v", err)
 		return rsp, nil
 	}
 
@@ -76,7 +76,7 @@ func (l *LotteryService) LotteryV2(ctx context.Context, req *pb.LotteryReq) (*pb
 	// ip黑明单生效
 	if !ok {
 		rsp.CommonRsp.Code = int32(ErrBlackedIP)
-		//log.InfoContextf(ctx, "LotteryHandler|CheckBlackIP blackIpInfo is %+v\n", blackIpInfo)
+		log.InfoContextf(ctx, "LotteryHandler|CheckBlackIP blackIpInfo is %+v\n", blackIpInfo)
 		return rsp, nil
 	}
 
@@ -96,7 +96,7 @@ func (l *LotteryService) LotteryV2(ctx context.Context, req *pb.LotteryReq) (*pb
 
 	// 6. 中奖逻辑实现
 	prizeCode := utils.Random(constant.PrizeCodeMax)
-	//log.InfoContextf(ctx, "LotteryHandlerV1|prizeCode=%d\n", prizeCode)
+	log.InfoContextf(ctx, "LotteryHandlerV1|prizeCode=%d\n", prizeCode)
 	prize, err := l.lotteryCase.GetPrizeWithCache(ctx, prizeCode)
 	if err != nil {
 		rsp.CommonRsp.Code = int32(ErrInternalServer)
@@ -119,7 +119,7 @@ func (l *LotteryService) LotteryV2(ctx context.Context, req *pb.LotteryReq) (*pb
 		// 奖品不足，发放失败
 		if !ok {
 			rsp.CommonRsp.Code = int32(ErrPrizeNotEnough)
-			//log.InfoContextf(ctx, "LotteryHandler|GiveOutPrize:%v", err)
+			log.InfoContextf(ctx, "LotteryHandler|GiveOutPrize:%v", err)
 			return rsp, nil
 		}
 	}
@@ -130,12 +130,12 @@ func (l *LotteryService) LotteryV2(ctx context.Context, req *pb.LotteryReq) (*pb
 		code, err := l.lotteryCase.PrizeCouponDiffWithCache(ctx, int(prize.Id))
 		if err != nil {
 			rsp.CommonRsp.Code = int32(ErrInternalServer)
-			//log.InfoContextf(ctx, "LotteryHandler|PrizeCouponDiff:%v", err)
+			log.InfoContextf(ctx, "LotteryHandler|PrizeCouponDiff:%v", err)
 			return nil, fmt.Errorf("LotteryV1|PrizeCouponDiff err")
 		}
 		if code == "" {
 			rsp.CommonRsp.Code = int32(ErrNotWon)
-			//log.InfoContextf(ctx, "LotteryHandler|PrizeCouponDiff coupon left is nil")
+			log.InfoContextf(ctx, "LotteryHandler|PrizeCouponDiff coupon left is nil")
 			return rsp, nil
 		}
 		prize.CouponCode = code
@@ -157,7 +157,7 @@ func (l *LotteryService) LotteryV2(ctx context.Context, req *pb.LotteryReq) (*pb
 	// 9 记录中奖纪录
 	if err := l.lotteryCase.LotteryResult(ctx, prize, userID, req.UserName, req.Ip, prizeCode); err != nil {
 		rsp.CommonRsp.Code = int32(ErrInternalServer)
-		//log.InfoContextf(ctx, "LotteryHandler|PrizeCouponDiff:%v", err)
+		log.InfoContextf(ctx, "LotteryHandler|PrizeCouponDiff:%v", err)
 		return nil, fmt.Errorf("LotteryV1|LotteryResult err")
 	}
 
@@ -170,10 +170,9 @@ func (l *LotteryService) LotteryV2(ctx context.Context, req *pb.LotteryReq) (*pb
 		}
 		if err := l.lotteryCase.PrizeLargeBlackLimit(ctx, blackUserInfo, blackIpInfo, &lotteryUserInfo); err != nil {
 			rsp.CommonRsp.Code = int32(ErrInternalServer)
-			//log.InfoContextf(ctx, "LotteryHandler|PrizeLargeBlackLimit:%v", err)
+			log.InfoContextf(ctx, "LotteryHandler|PrizeLargeBlackLimit:%v", err)
 			return nil, fmt.Errorf("LotteryV1|PrizeLargeBlackLimit err")
 		}
 	}
-
-	return nil, nil
+	return rsp, nil
 }

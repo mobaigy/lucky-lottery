@@ -36,6 +36,7 @@ func (h *Handler) lotteryV3(lotteryReq *LotteryReq, lotteryRsp *HttpResponse) {
 	rsp, err := h.lotteryService.LotteryV3(ctx, req)
 	if err != nil {
 		log.ErrorContextf(ctx, "http lotteryv3|err:%v", err)
+		return
 	}
 	lotteryRsp.Code = constant.ErrCode(rsp.CommonRsp.Code)
 	lotteryRsp.Msg = rsp.CommonRsp.Msg

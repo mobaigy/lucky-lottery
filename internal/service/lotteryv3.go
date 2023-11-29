@@ -187,7 +187,7 @@ func (l *LotteryService) LotteryV3(ctx context.Context, req *pb.LotteryReq) (*pb
 		}
 	}
 
-	return nil, nil
+	return rsp, nil
 }
 
 // CronJobResetIPLotteryNumsTask 定时任务方法, 重置所有的IP抽奖次数

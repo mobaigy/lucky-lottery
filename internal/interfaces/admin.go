@@ -138,3 +138,34 @@ func (h *Handler) ImportCoupon(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, rsp)
 }
+
+// ImportCouponWithCache 导入优惠券,并导入缓存
+func (h *Handler) ImportCouponWithCache(c *gin.Context) {
+	req := ImportCouponReq{}
+	rsp := HttpResponse{
+		Code: constant.Success,
+		Msg:  constant.GetErrMsg(constant.Success),
+	}
+	if err := c.ShouldBind(&req); err != nil {
+		log.Errorf("ImportCoupon|Error binding:%v", err)
+		rsp.Code = constant.ErrShouldBind
+		rsp.Msg = constant.GetErrMsg(rsp.Code)
+		c.JSON(http.StatusOK, rsp)
+		return
+	}
+	if req.UserID <= 0 {
+		log.Errorf("ImportCoupon|user_id invalid")
+		rsp.Code = constant.ErrInputInvalid
+		rsp.Msg = constant.GetErrMsg(rsp.Code)
+		c.JSON(http.StatusOK, rsp)
+		return
+	}
+	ctx := context.WithValue(context.Background(), constant.ReqID, utils.NewUuid())
+	if err := h.adminService.ImportCouponWithCache(ctx, req.CouponInfo.PrizeId, req.CouponInfo.Code); err != nil {
+		log.Errorf("ImportCoupon|err:%v", err)
+		rsp.Code = constant.ErrInternalServer
+		rsp.Msg = constant.GetErrMsg(rsp.Code)
+		c.JSON(http.StatusOK, rsp)
+	}
+	c.JSON(http.StatusOK, rsp)
+}
