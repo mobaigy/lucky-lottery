@@ -15,7 +15,7 @@ func DoResetUserLotteryNumsTask() {
 }
 
 func ResetUserLotteryNums() {
-	log.Infof("重置今日用户抽奖次数")
+	//log.Infof("重置今日用户抽奖次数")
 	for i := 0; i < constant.IpFrameSize; i++ {
 		key := fmt.Sprintf(constant.UserLotteryDayNumPrefix+"%d", i)
 		if err := cache.GetRedisCli().Delete(context.Background(), key); err != nil {

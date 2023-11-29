@@ -26,7 +26,7 @@ func NewAdminCase(pr PrizeRepo, cr CouponRepo) *AdminCase {
 
 // GetPrizeList 获取db奖品列表
 func (a *AdminCase) GetPrizeList(ctx context.Context) ([]*Prize, error) {
-	log.InfoContextf(ctx, "GetPrizeList!!!!!")
+	//log.InfoContextf(ctx, "GetPrizeList!!!!!")
 	list, err := a.prizeRepo.GetAll()
 	if err != nil {
 		log.ErrorContextf(ctx, "prizeCase|GetPrizeList err:%v", err)
@@ -37,7 +37,6 @@ func (a *AdminCase) GetPrizeList(ctx context.Context) ([]*Prize, error) {
 
 // GetPrizeListWithCache 获取db奖品列表
 func (a *AdminCase) GetPrizeListWithCache(ctx context.Context) ([]*Prize, error) {
-	log.InfoContextf(ctx, "GetPrizeListWithCache!!!!!")
 	list, err := a.prizeRepo.GetAllWithCache()
 	if err != nil {
 		log.ErrorContextf(ctx, "prizeCase|GetPrizeList err:%v", err)
@@ -48,7 +47,6 @@ func (a *AdminCase) GetPrizeListWithCache(ctx context.Context) ([]*Prize, error)
 
 // GetViewPrizeList 获取奖品列表,这个方法用于管理后台使用，因为管理后台不需要高性能，所以不走缓存
 func (a *AdminCase) GetViewPrizeList(ctx context.Context) ([]*ViewPrize, error) {
-	log.InfoContextf(ctx, "GetPrizeList!!!!!")
 	list, err := a.prizeRepo.GetAll()
 	if err != nil {
 		log.ErrorContextf(ctx, "prizeCase|GetPrizeList err:%v", err)
@@ -79,7 +77,6 @@ func (a *AdminCase) GetViewPrizeList(ctx context.Context) ([]*ViewPrize, error) 
 
 // GetViewPrizeListWithCache 获取奖品列表,优先从缓存获取
 func (a *AdminCase) GetViewPrizeListWithCache(ctx context.Context) ([]*ViewPrize, error) {
-	log.InfoContextf(ctx, "GetViewPrizeListWithCache!!!!!")
 	list, err := a.prizeRepo.GetAllWithCache()
 	if err != nil {
 		log.ErrorContextf(ctx, "prizeCase|GetPrizeList err:%v", err)
@@ -410,7 +407,7 @@ func (a *AdminCase) ImportCoupon(ctx context.Context, prizeID uint, codes string
 		return 0, 0, fmt.Errorf("adminCase|ImportCoupon invalid prizeID:%d", prizeID)
 	}
 	if prize == nil || prize.PrizeType != constant.PrizeTypeCouponDiff {
-		log.InfoContextf(ctx, "adminCase|ImportCoupon invalid prize type:%d with prize_id %d", prize.PrizeType, prizeID)
+		//log.InfoContextf(ctx, "adminCase|ImportCoupon invalid prize type:%d with prize_id %d", prize.PrizeType, prizeID)
 		return 0, 0, fmt.Errorf("adminCase|ImportCoupon prize_type is not coupon with prize_id %d", prizeID)
 	}
 	var (
@@ -445,7 +442,7 @@ func (a *AdminCase) ImportCouponWithCache(ctx context.Context, prizeID uint, cod
 		return 0, 0, fmt.Errorf("adminCase|ImportCoupon invalid prizeID:%d", prizeID)
 	}
 	if prize == nil || prize.PrizeType != constant.PrizeTypeCouponDiff {
-		log.InfoContextf(ctx, "adminCase|ImportCoupon invalid prize type:%d with prize_id %d", prize.PrizeType, prizeID)
+		//log.InfoContextf(ctx, "adminCase|ImportCoupon invalid prize type:%d with prize_id %d", prize.PrizeType, prizeID)
 		return 0, 0, fmt.Errorf("adminCase|ImportCoupon prize_type is not coupon with prize_id %d", prizeID)
 	}
 	var (
@@ -508,14 +505,14 @@ func (a *AdminCase) ResetPrizePlan(ctx context.Context, prize *Prize) error {
 			// 在重置的时候，如果发现原来奖品的发奖计划不为空，需要清空发奖计划
 			a.clearPrizePlan(ctx, prize)
 		}
-		log.InfoContextf(ctx, "prize can not be given out")
+		//log.InfoContextf(ctx, "prize can not be given out")
 		return nil
 	}
 	// PrizeTime, 发奖周期，这类奖品需要在多少天内发完
 	prizePlanDays := int(prize.PrizeTime)
 	if prizePlanDays <= 0 {
 		a.setPrizePool(ctx, prize.Id, prize.LeftNum)
-		log.InfoContextf(ctx, "adminCase|ResetGiftPrizePlan|prizePlanDays <= 0")
+		//log.InfoContextf(ctx, "adminCase|ResetGiftPrizePlan|prizePlanDays <= 0")
 		return nil
 	}
 	// 对于设置发奖周期的奖品重新计算出来合适的奖品发放节奏
@@ -544,13 +541,13 @@ func (a *AdminCase) ResetPrizePlan(ctx context.Context, prize *Prize) error {
 	// 发奖map：map[int]map[int][60]int
 	//map[天]map[小时][60]奖品数量：后一个map表示value是一个60大小的数组，表示一个小时中每分钟要发的奖品数量
 	prizePlanMap := make(map[int]map[int][60]int)
-	log.Infof("prize_id = %d\ndayPrizeNumMap = %+v", prize.Id, dayPrizeNumMap)
+	//log.Infof("prize_id = %d\ndayPrizeNumMap = %+v", prize.Id, dayPrizeNumMap)
 	for day, num := range dayPrizeNumMap {
 		//计算一天的发奖计划
 		dayPrizePlan := a.prizePlanOneDay(num)
 		prizePlanMap[day] = dayPrizePlan
 	}
-	log.Infof("prize_id = %d\nprizePlanMap = %+v", prize.Id, prizePlanMap)
+	//log.Infof("prize_id = %d\nprizePlanMap = %+v", prize.Id, prizePlanMap)
 	// 格式化 dayPrizePlan数据，序列化成为一个[时间:数量]二元组的数组
 	planList, err := a.formatPrizePlan(now, prizePlanDays, prizePlanMap)
 	if err != nil {
@@ -622,16 +619,16 @@ func (a *AdminCase) prizePlanOneDay(num int) map[int][60]int {
 			num -= n
 		}
 	}
-	log.Infof("num = %d", num)
+	//log.Infof("num = %d", num)
 	for num > 0 {
 		num--
 		// 随机将这个奖品分配到某一个小时上
 		hourIndex := utils.Random(100)
-		log.Infof("hourIndex = %d", hourIndex)
+		//log.Infof("hourIndex = %d", hourIndex)
 		h := DayPrizeWeights[hourIndex]
 		hourPrizeNumList[h]++
 	}
-	log.Infof("hourPrizeNumList = %v", hourPrizeNumList)
+	//log.Infof("hourPrizeNumList = %v", hourPrizeNumList)
 	// 将每个小时内的奖品数量分配到60分钟
 	for h, hourPrizenum := range hourPrizeNumList {
 		if hourPrizenum <= 0 {
@@ -649,14 +646,14 @@ func (a *AdminCase) prizePlanOneDay(num int) map[int][60]int {
 			hourPrizenum--
 			// 随机将这个奖品分配到某一分钟上
 			m := utils.Random(60)
-			log.Infof("minuteIndex = %d", m)
+			//log.Infof("minuteIndex = %d", m)
 			minutePrizeNumList[m]++
 		}
-		log.Infof("minutePrizeNumList = %v", minutePrizeNumList)
+		//log.Infof("minutePrizeNumList = %v", minutePrizeNumList)
 		resultMap[h] = minutePrizeNumList
 	}
-	log.Infof("resultMap=%v", resultMap)
-	log.Infof("-----------------------------------------------------------")
+	//log.Infof("resultMap=%v", resultMap)
+	//log.Infof("-----------------------------------------------------------")
 	return resultMap
 }
 
@@ -697,7 +694,7 @@ func (a *AdminCase) formatPrizePlan(now time.Time, prizePlanDays int, prizePlan 
 
 // ResetAllPrizePlan 重置所有奖品的发奖计划
 func (a *AdminCase) ResetAllPrizePlan() {
-	log.Infof("Resetting all prizes!!!!!")
+	//log.Infof("Resetting all prizes!!!!!")
 	prizeList, err := a.GetPrizeList(context.Background())
 	if err != nil {
 		log.Errorf("ResetAllPrizePlan err:%v", err)
@@ -719,7 +716,7 @@ func (a *AdminCase) ResetAllPrizePlan() {
 }
 
 func (a *AdminCase) FillAllPrizePool() {
-	log.Infof("FillAllPrizePool!!!!")
+	//log.Infof("FillAllPrizePool!!!!")
 	totalNum, err := a.fillPrizePool()
 	if err != nil {
 		log.Errorf("FillAllPrizePool err:%v", err)
@@ -760,7 +757,7 @@ func (a *AdminCase) fillPrizePool() (int, error) {
 		index := 0
 		prizeNum := 0
 		for i, prizePlanInfo := range prizePlanList {
-			log.Infof("fillPrizePool|prize_id=%d\n, prizePlanInfo=%+v", prize.Id, prizePlanInfo)
+			//log.Infof("fillPrizePool|prize_id=%d\n, prizePlanInfo=%+v", prize.Id, prizePlanInfo)
 			t, err := utils.ParseTime(prizePlanInfo.Time)
 			if err != nil {
 				log.Errorf("FillPrizePool|ParseTime err:%v", err)

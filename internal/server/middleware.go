@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 	"github.com/bitstormhub/bitstorm/pkg/constant"
-	log "github.com/bitstormhub/bitstorm/pkg/middlewares/log"
+	"github.com/bitstormhub/bitstorm/pkg/middlewares/log"
 	"github.com/go-kratos/kratos/v2/errors"
 	"github.com/go-kratos/kratos/v2/metadata"
 	"github.com/go-kratos/kratos/v2/middleware"
@@ -24,7 +24,7 @@ func MiddlewareTraceID() middleware.Middleware {
 			if md, ok := metadata.FromServerContext(ctx); ok {
 				traceID := md.Get(fmt.Sprintf("x-md-global-%s", constant.TraceID))
 				ctx = context.WithValue(ctx, constant.TraceID, traceID)
-				log.InfoContextf(ctx, "traceID %v", traceID)
+				//log.InfoContextf(ctx, "traceID %v", traceID)
 			}
 			return handler(ctx, req)
 		}

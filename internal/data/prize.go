@@ -225,7 +225,7 @@ func (r *prizeRepo) GetAllUsefulPrizeListWithCache() ([]*biz.Prize, error) {
 
 func (r *prizeRepo) DecrLeftNum(id int, num int) (bool, error) {
 	db := r.data.db
-	log.Infof("id: %d, num: %d\n", id, num)
+	//log.Infof("id: %d, num: %d\n", id, num)
 	res := db.Model(&biz.Prize{}).Where("id = ? and left_num >= ?", id, num).UpdateColumn("left_num", gorm.Expr("left_num - ?", num))
 	if res.Error != nil {
 		return false, fmt.Errorf("prizeRepo|DecrLeftNum:%v", res.Error)
@@ -432,7 +432,7 @@ func (r *prizeRepo) IncrPrizePoolNum(key string, prizeID uint, num int) (int, er
 		return 0, fmt.Errorf("incrPrizePool err:%v", err)
 	}
 	if int(cnt) < num {
-		log.Infof("incrPrizePool twice,num=%d,cnt=%d", num, int(cnt))
+		//log.Infof("incrPrizePool twice,num=%d,cnt=%d", num, int(cnt))
 		left := num - int(cnt)
 		// 数量不等，存在没有成功的情况，补偿一次
 		cnt, err = r.data.cache.HIncrBy(context.Background(), key, idStr, int64(left))

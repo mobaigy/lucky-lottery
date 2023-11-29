@@ -135,18 +135,18 @@ func (r *lotteryTimesRepo) InitUserLuckyNum(uid uint, num int64) error {
 }
 
 func (r *lotteryTimesRepo) ResetIPLotteryNums() {
-	log.Infof("重置所有的IP抽奖次数")
+	//log.Infof("重置所有的IP抽奖次数")
 	for i := 0; i < constant.IpFrameSize; i++ {
 		key := fmt.Sprintf("day_ip_num_%d", i)
 		if err := cache.GetRedisCli().Delete(context.Background(), key); err != nil {
 			log.Errorf("ResetIPLotteryNums err:%v", err)
 		}
 	}
-	log.Infof("重置所有的IP抽奖次数完成！！！")
+	//log.Infof("重置所有的IP抽奖次数完成！！！")
 }
 
 func (r *lotteryTimesRepo) ResetUserLotteryNums() {
-	log.Infof("重置今日用户抽奖次数")
+	//log.Infof("重置今日用户抽奖次数")
 	for i := 0; i < constant.UserFrameSize; i++ {
 		key := fmt.Sprintf(constant.UserLotteryDayNumPrefix+"%d", i)
 		if err := cache.GetRedisCli().Delete(context.Background(), key); err != nil {

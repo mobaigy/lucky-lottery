@@ -234,13 +234,13 @@ func (r *couponRepo) GetNextUsefulCouponFromCache(prizeID int) (string, error) {
 	code, err := redisCli.SPop(context.Background(), key)
 	if err != nil {
 		if err.Error() == "redis: nil" {
-			log.Infof("coupon not left")
+			//log.Infof("coupon not left")
 			return "", nil
 		}
 		return "", fmt.Errorf("lotteryService|PrizeCouponDiffByCache:%v", err)
 	}
 	if code == "" {
-		log.Infof("lotteryService|PrizeCouponDiffByCache code is nil with prize_id=%d", prizeID)
+		//log.Infof("lotteryService|PrizeCouponDiffByCache code is nil with prize_id=%d", prizeID)
 		return "", nil
 	}
 	return code, nil
