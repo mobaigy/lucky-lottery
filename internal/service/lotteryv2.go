@@ -34,6 +34,7 @@ func (l *LotteryService) LotteryV2(ctx context.Context, req *pb.LotteryReq) (*pb
 	//	return nil, fmt.Errorf("LotteryV1|jwt parse err")
 	//}
 	userID := uint(req.UserId)
+	log.Infof("LotteryV2|user_id=%d", userID)
 	lockKey := fmt.Sprintf(constant.LotteryLockKeyPrefix+"%d", userID)
 	lock1 := lock.NewRedisLock(lockKey, lock.WithExpireSeconds(5), lock.WithWatchDogMode())
 
