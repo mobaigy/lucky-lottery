@@ -97,7 +97,7 @@ func (l *LotteryService) LotteryV1(ctx context.Context, req *pb.LotteryReq) (*pb
 
 	// 6. 中奖逻辑实现
 	prizeCode := utils.Random(constant.PrizeCodeMax)
-	//log.InfoContextf(ctx, "LotteryHandlerV1|prizeCode=%d\n", prizeCode)
+	log.InfoContextf(ctx, "LotteryHandlerV1|prizeCode=%d\n", prizeCode)
 	prize, err := l.lotteryCase.GetPrize(ctx, prizeCode)
 	if err != nil {
 		rsp.CommonRsp.Code = int32(ErrInternalServer)
@@ -169,6 +169,7 @@ func (l *LotteryService) LotteryV1(ctx context.Context, req *pb.LotteryReq) (*pb
 			UserName: req.UserName,
 			IP:       req.Ip,
 		}
+		log.InfoContextf(ctx, "LotteryV1|user_id=%d", userID)
 		if err := l.lotteryCase.PrizeLargeBlackLimit(ctx, blackUserInfo, blackIpInfo, &lotteryUserInfo); err != nil {
 			rsp.CommonRsp.Code = int32(ErrInternalServer)
 			log.ErrorContextf(ctx, "LotteryHandler|PrizeLargeBlackLimit:%v", err)

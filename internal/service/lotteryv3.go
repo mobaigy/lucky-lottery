@@ -97,7 +97,7 @@ func (l *LotteryService) LotteryV3(ctx context.Context, req *pb.LotteryReq) (*pb
 
 	// 6. 中奖逻辑实现
 	prizeCode := utils.Random(constant.PrizeCodeMax)
-	//log.InfoContextf(ctx, "LotteryHandlerV1|prizeCode=%d\n", prizeCode)
+	log.InfoContextf(ctx, "LotteryHandlerV1|prizeCode=%d\n", prizeCode)
 	prize, err := l.lotteryCase.GetPrizeWithCache(ctx, prizeCode)
 	if err != nil {
 		rsp.CommonRsp.Code = int32(ErrInternalServer)

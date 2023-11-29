@@ -450,7 +450,7 @@ func (a *AdminCase) ImportCouponWithCache(ctx context.Context, prizeID uint, cod
 		return 0, 0, fmt.Errorf("adminCase|ImportCoupon invalid prizeID:%d", prizeID)
 	}
 	if prize == nil || prize.PrizeType != constant.PrizeTypeCouponDiff {
-		//log.InfoContextf(ctx, "adminCase|ImportCoupon invalid prize type:%d with prize_id %d", prize.PrizeType, prizeID)
+		log.InfoContextf(ctx, "adminCase|ImportCoupon invalid prize type:%d with prize_id %d", prize.PrizeType, prizeID)
 		return 0, 0, fmt.Errorf("adminCase|ImportCoupon prize_type is not coupon with prize_id %d", prizeID)
 	}
 	var (

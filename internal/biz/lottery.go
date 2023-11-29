@@ -257,7 +257,7 @@ func (l *LotteryCase) PrizeLargeBlackLimit(ctx context.Context, blackUser *Black
 	// 用户黑明单限制
 	if blackUser == nil || blackUser.UserId <= 0 {
 		blackUserInfo := &BlackUser{
-			Id:        lotteryUserInfo.UserID,
+			UserId:    lotteryUserInfo.UserID,
 			UserName:  lotteryUserInfo.UserName,
 			BlackTime: now.Add(time.Second * time.Duration(blackTime)),
 			// SysCreated: time.Time{},

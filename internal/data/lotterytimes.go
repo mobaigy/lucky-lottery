@@ -38,11 +38,8 @@ func (r *lotteryTimesRepo) Get(id uint) (*biz.LotteryTimes, error) {
 
 func (r *lotteryTimesRepo) GetByUserIDAndDay(uid uint, day uint) (*biz.LotteryTimes, error) {
 	db := r.data.db
-	lotteryTimes := &biz.LotteryTimes{
-		UserId: uid,
-		Day:    day,
-	}
-	err := db.Model(&biz.LotteryTimes{}).First(lotteryTimes).Error
+	lotteryTimes := &biz.LotteryTimes{}
+	err := db.Model(&biz.LotteryTimes{}).Where("user_id=? and day=?", uid, day).First(lotteryTimes).Error
 	if err != nil {
 		if err.Error() == gorm.ErrRecordNotFound.Error() {
 			return nil, nil

@@ -114,7 +114,7 @@ func TestImportCoupon(t *testing.T) {
 	}
 	couponCode := strings.Trim(codeStr, "\n")
 	couponInfo := biz.ViewCouponInfo{
-		PrizeId:    65,
+		PrizeId:    73,
 		Code:       couponCode,
 		SysCreated: time.Time{},
 		SysUpdated: time.Time{},
@@ -154,7 +154,7 @@ func TestImportCouponWithCache(t *testing.T) {
 	}
 	couponCode := strings.Trim(codeStr, "\n")
 	couponInfo := biz.ViewCouponInfo{
-		PrizeId:    65,
+		PrizeId:    73,
 		Code:       couponCode,
 		SysCreated: time.Time{},
 		SysUpdated: time.Time{},
