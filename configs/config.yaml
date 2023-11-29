@@ -53,5 +53,5 @@ log:
   log_path: ./log
   max_size: 100 # 日志保留大小，以 M 为单位
   max_backups: 3 # 保留文件个数
-  console: false # false为不打印到终端
+  console: true # false为不打印到终端
   filename: lotterysvr.log

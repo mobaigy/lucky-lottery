@@ -169,3 +169,34 @@ func (h *Handler) ImportCouponWithCache(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, rsp)
 }
+
+// ClearCoupon 清空优惠券
+func (h *Handler) ClearCoupon(c *gin.Context) {
+	req := ClearCouponReq{}
+	rsp := HttpResponse{
+		Code: constant.Success,
+		Msg:  constant.GetErrMsg(constant.Success),
+	}
+	if err := c.ShouldBind(&req); err != nil {
+		log.Errorf("ClearCoupon|Error binding:%v", err)
+		rsp.Code = constant.ErrShouldBind
+		rsp.Msg = constant.GetErrMsg(rsp.Code)
+		c.JSON(http.StatusOK, rsp)
+		return
+	}
+	if req.UserID <= 0 {
+		log.Errorf("ClearCoupon|user_id invalid")
+		rsp.Code = constant.ErrInputInvalid
+		rsp.Msg = constant.GetErrMsg(rsp.Code)
+		c.JSON(http.StatusOK, rsp)
+		return
+	}
+	ctx := context.WithValue(context.Background(), constant.ReqID, utils.NewUuid())
+	if err := h.adminService.ClearCoupon(ctx); err != nil {
+		log.Errorf("ClearCoupon|err:%v", err)
+		rsp.Code = constant.ErrInternalServer
+		rsp.Msg = constant.GetErrMsg(rsp.Code)
+		c.JSON(http.StatusOK, rsp)
+	}
+	c.JSON(http.StatusOK, rsp)
+}

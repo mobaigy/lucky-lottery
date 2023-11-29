@@ -78,6 +78,7 @@ func (l *LimitCase) CheckUserDayLotteryTimesWithCache(ctx context.Context, uid u
 	userLotteryNum := l.lotteryTimesRepo.IncrUserDayLotteryNum(uid)
 	//log.InfoContextf(ctx, "CheckUserDayLotteryTimesWithCache|userLotteryNum = %d", userLotteryNum)
 	// 缓存验证没通过，直接返回
+	log.Infof("checkUserDayLotteryTimes|uid=%d|userLotteryNum=%d", uid, userLotteryNum)
 	if userLotteryNum > constant.UserPrizeMax {
 		return false, nil
 	}

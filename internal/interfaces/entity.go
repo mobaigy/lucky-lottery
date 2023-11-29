@@ -36,3 +36,7 @@ type ImportCouponReq struct {
 	UserID     uint                `json:"user_id"`
 	CouponInfo *biz.ViewCouponInfo `json:"coupon"`
 }
+
+type ClearCouponReq struct {
+	UserID uint `json:"user_id"`
+}

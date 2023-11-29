@@ -22,6 +22,7 @@ type CouponRepo interface {
 	CountAll() (int64, error)
 	Create(coupon *Coupon) error
 	Delete(id uint) error
+	DeleteAllWithCache() error
 	Update(coupon *Coupon, cols ...string) error
 	UpdateByCode(code string, coupon *Coupon, cols ...string) error
 	GetFromCache(id uint) (*Coupon, error)

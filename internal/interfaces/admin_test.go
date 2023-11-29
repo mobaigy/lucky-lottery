@@ -71,10 +71,12 @@ func TestAddPrizeList(t *testing.T) {
 	req, _ := http.NewRequest("POST", "http://localhost:10080/admin/add_prize_list", bytes.NewReader(bytesData))
 	req.Header.Add("Content-Type", "application/json")
 	resp, err := client.Do(req)
+	body, _ := io.ReadAll(resp.Body)
+	bodystr := string(body)
 	if err != nil {
-		t.Errorf("add prize http request err:%v\n", err)
+		t.Errorf("add prize list http request err:%v\n", err)
 	}
-	t.Logf("rsp=%v\n", resp.Body)
+	t.Logf("rspStr=%s\n", bodystr)
 
 }
 
@@ -91,10 +93,12 @@ func TestClearPrize(t *testing.T) {
 	req.Header.Add("Content-Type", "application/json")
 	client := &http.Client{}
 	resp, err := client.Do(req)
+	body, _ := io.ReadAll(resp.Body)
+	bodystr := string(body)
 	if err != nil {
 		t.Errorf("clear prize http request err:%v\n", err)
 	}
-	t.Logf("rsp=%v\n", resp.Body)
+	t.Logf("rspStr=%s\n", bodystr)
 }
 
 func TestImportCoupon(t *testing.T) {
@@ -129,10 +133,12 @@ func TestImportCoupon(t *testing.T) {
 	req.Header.Add("Content-Type", "application/json")
 	client := &http.Client{}
 	resp, err := client.Do(req)
+	body, _ := io.ReadAll(resp.Body)
+	bodystr := string(body)
 	if err != nil {
 		t.Errorf("import coupon http request err:%v\n", err)
 	}
-	t.Logf("rsp=%v\n", resp.Body)
+	t.Logf("rspStr=%s\n", bodystr)
 }
 
 func TestImportCouponWithCache(t *testing.T) {
@@ -167,10 +173,33 @@ func TestImportCouponWithCache(t *testing.T) {
 	req.Header.Add("Content-Type", "application/json")
 	client := &http.Client{}
 	resp, err := client.Do(req)
+	body, _ := io.ReadAll(resp.Body)
+	bodystr := string(body)
 	if err != nil {
-		t.Errorf("import coupon http request err:%v\n", err)
+		t.Errorf("import coupon with cache http request err:%v\n", err)
 	}
-	t.Logf("rsp=%v\n", resp.Body)
+	t.Logf("rspStr=%s\n", bodystr)
+}
+
+func TestClearCoupon(t *testing.T) {
+	clearCouponReq := ClearCouponReq{
+		UserID: 1,
+	}
+	bytesData, err := json.Marshal(&clearCouponReq)
+	if err != nil {
+		t.Errorf("Error marshalling:%v", err)
+	}
+	t.Logf("req json = %s\n", string(bytesData))
+	req, _ := http.NewRequest("POST", "http://localhost:10080/admin/clear_coupon", bytes.NewReader(bytesData))
+	req.Header.Add("Content-Type", "application/json")
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	body, _ := io.ReadAll(resp.Body)
+	bodystr := string(body)
+	if err != nil {
+		t.Errorf("clear coupon http request err:%v\n", err)
+	}
+	t.Logf("rspStr=%s\n", bodystr)
 }
 
 func TestLotteryV1(t *testing.T) {
@@ -197,7 +226,7 @@ func TestLotteryV1(t *testing.T) {
 
 func TestLotteryV2(t *testing.T) {
 	lotteryReq := LotteryReq{
-		UserID:   1,
+		UserID:   2,
 		UserName: "lisi",
 		IP:       "192.168.9.10",
 	}

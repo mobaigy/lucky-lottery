@@ -91,6 +91,28 @@ func (r *couponRepo) Delete(id uint) error {
 	return nil
 }
 
+func (r *couponRepo) DeleteAllWithCache() error {
+	db := r.data.db
+	couponList := make([]biz.Coupon, 0)
+	if err := db.Model(&biz.Coupon{}).Select("prize_id").Distinct().Find(&couponList).Error; err != nil {
+		log.Errorf("couponRepo|DeleteAllWithCache:%v", err)
+		return fmt.Errorf("couponRepo|DeleteAllWithCache:%v", err)
+	}
+	if err := db.Exec("DELETE FROM t_coupon").Error; err != nil {
+		log.Errorf("couponRepo|DeleteAllWithCache:%v", err)
+		return fmt.Errorf("couponRepo|DeleteAllWithCache:%v", err)
+	}
+	log.Infof("couponRepo|DeleteAllWithCache|couponList=%v", couponList)
+	for _, coupon := range couponList {
+		key := fmt.Sprintf(constant.PrizeCouponCacheKey+"%d", coupon.PrizeId)
+		if err := r.data.cache.Delete(context.Background(), key); err != nil {
+			log.Errorf("couponRepo|DeleteAllWithCache|redis delete:%v", err)
+			return fmt.Errorf("couponRepo|DeleteAllWithCache|redis delete:%v", err)
+		}
+	}
+	return nil
+}
+
 func (r *couponRepo) Update(coupon *biz.Coupon, cols ...string) error {
 	db := r.data.db
 	var err error

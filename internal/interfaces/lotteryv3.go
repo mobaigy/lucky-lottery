@@ -21,7 +21,7 @@ func (h *Handler) LotteryV3(c *gin.Context) {
 		c.JSON(http.StatusOK, rsp)
 		return
 	}
-	h.lotteryV1(&req, &rsp)
+	h.lotteryV2(&req, &rsp)
 	c.JSON(http.StatusOK, rsp)
 }
 

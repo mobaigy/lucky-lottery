@@ -187,6 +187,14 @@ func (a *AdminCase) ClearPrize(ctx context.Context) error {
 	return nil
 }
 
+func (a *AdminCase) ClearCoupon(ctx context.Context) error {
+	if err := a.couponRepo.DeleteAllWithCache(); err != nil {
+		log.ErrorContextf(ctx, "adminCase|ClearCoupon err:%v", err)
+		return fmt.Errorf("adminCase|ClearCoupon:%v", err)
+	}
+	return nil
+}
+
 // AddPrizeWithPool 带奖品池的新增奖品实现
 func (a *AdminCase) AddPrizeWithPool(ctx context.Context, viewPrize *ViewPrize) error {
 	prize := Prize{

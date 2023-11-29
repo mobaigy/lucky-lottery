@@ -43,6 +43,14 @@ func (a *AdminService) ImportCoupon(ctx context.Context, prizeID uint, codes str
 	return nil
 }
 
+func (a *AdminService) ClearCoupon(ctx context.Context) error {
+	if err := a.adminCase.ClearCoupon(ctx); err != nil {
+		log.ErrorContextf(ctx, "adminService|ClearCoupon err:%v", err)
+		return fmt.Errorf("adminService|ClearCoupon:%v", err)
+	}
+	return nil
+}
+
 func (a *AdminService) ImportCouponWithCache(ctx context.Context, prizeID uint, codes string) error {
 	successNum, failNum, err := a.adminCase.ImportCouponWithCache(ctx, prizeID, codes)
 	if err != nil {

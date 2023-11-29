@@ -237,7 +237,7 @@ func (l *LotteryCase) PrizeCouponDiffWithCache(ctx context.Context, prizeID int)
 		return "", fmt.Errorf("LotteryCase|PrizeCouponDiffByCache:%v", err)
 	}
 	if code == "" {
-		//log.InfoContextf(ctx, "LotteryCase|PrizeCouponDiffByCache code is nil with prize_id=%d", prizeID)
+		log.InfoContextf(ctx, "LotteryCase|PrizeCouponDiffByCache code is nil with prize_id=%d", prizeID)
 		return "", nil
 	}
 	coupon := Coupon{
