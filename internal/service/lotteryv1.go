@@ -36,11 +36,6 @@ func (l *LotteryService) LotteryV1(ctx context.Context, req *pb.LotteryReq) (*pb
 	//log.Infof("LotteryV1|req====%+v", req)
 	userID := uint(req.UserId)
 	log.Infof("LotteryV1|user_id=%d", userID)
-	//mu := sync.Mutex{}
-	//mu.Lock()
-	//defer mu.Unlock()
-	//return rsp, nil
-
 	lockKey := fmt.Sprintf(constant.LotteryLockKeyPrefix+"%d", userID)
 	lock1 := lock.NewRedisLock(lockKey, lock.WithExpireSeconds(5), lock.WithWatchDogMode())
 
@@ -51,7 +46,6 @@ func (l *LotteryService) LotteryV1(ctx context.Context, req *pb.LotteryReq) (*pb
 		return nil, fmt.Errorf("LotteryV1|lock err")
 	}
 	defer lock1.Unlock(ctx)
-	return rsp, nil
 	// 2. 验证用户今日抽奖次数
 	ok, err = l.limitCase.CheckUserDayLotteryTimes(ctx, userID)
 	if err != nil {
