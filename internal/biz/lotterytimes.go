@@ -23,6 +23,7 @@ type LotteryTimesRepo interface {
 	CountAll() (int64, error)
 	Create(lotteryTimes *LotteryTimes) error
 	Delete(id uint) error
+	DeleteAll() error
 	Update(lotteryTimes *LotteryTimes, cols ...string) error
 	IncrUserDayLotteryNum(uid uint) int64
 	InitUserLuckyNum(uid uint, num int64) error

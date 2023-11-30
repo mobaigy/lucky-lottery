@@ -59,3 +59,19 @@ func (a *AdminService) ImportCouponWithCache(ctx context.Context, prizeID uint, 
 	log.Infof("ImportCouponWithCache|successNum=%d|failNum=%d\n", successNum, failNum)
 	return nil
 }
+
+func (a *AdminService) ClearLotteryTimes(ctx context.Context) error {
+	if err := a.adminCase.ClearLotteryTimes(ctx); err != nil {
+		log.ErrorContextf(ctx, "adminService|ClearCoupon err:%v", err)
+		return fmt.Errorf("adminService|ClearCoupon:%v", err)
+	}
+	return nil
+}
+
+func (a *AdminService) ClearResult(ctx context.Context) error {
+	if err := a.adminCase.ClearResult(ctx); err != nil {
+		log.ErrorContextf(ctx, "adminService|ClearCoupon err:%v", err)
+		return fmt.Errorf("adminService|ClearCoupon:%v", err)
+	}
+	return nil
+}

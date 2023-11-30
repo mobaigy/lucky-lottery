@@ -44,6 +44,10 @@ func NewRouter(h *Handler) *gin.Engine {
 	adminGroup.POST("/import_coupon_cache", h.ImportCouponWithCache)
 	// 清空优惠券
 	adminGroup.POST("/clear_coupon", h.ClearCoupon)
+	// 清空用户抽奖次数
+	adminGroup.POST("/clear_lottery_times", h.ClearLotteryTimes)
+	// 清空获奖结果
+	adminGroup.POST("/clear_result", h.ClearResult)
 
 	lotteryGroup := r.Group("lottery")
 	// V1基础版获取中奖

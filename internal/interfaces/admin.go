@@ -200,3 +200,65 @@ func (h *Handler) ClearCoupon(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, rsp)
 }
+
+// ClearLotteryTimes 清空用户抽奖次数
+func (h *Handler) ClearLotteryTimes(c *gin.Context) {
+	req := ClearLotteryTimesReq{}
+	rsp := HttpResponse{
+		Code: constant.Success,
+		Msg:  constant.GetErrMsg(constant.Success),
+	}
+	if err := c.ShouldBind(&req); err != nil {
+		log.Errorf("ClearLotteryTimes|Error binding:%v", err)
+		rsp.Code = constant.ErrShouldBind
+		rsp.Msg = constant.GetErrMsg(rsp.Code)
+		c.JSON(http.StatusOK, rsp)
+		return
+	}
+	if req.UserID <= 0 {
+		log.Errorf("ClearLotteryTimes|user_id invalid")
+		rsp.Code = constant.ErrInputInvalid
+		rsp.Msg = constant.GetErrMsg(rsp.Code)
+		c.JSON(http.StatusOK, rsp)
+		return
+	}
+	ctx := context.WithValue(context.Background(), constant.ReqID, utils.NewUuid())
+	if err := h.adminService.ClearLotteryTimes(ctx); err != nil {
+		log.Errorf("ClearLotteryTimes|err:%v", err)
+		rsp.Code = constant.ErrInternalServer
+		rsp.Msg = constant.GetErrMsg(rsp.Code)
+		c.JSON(http.StatusOK, rsp)
+	}
+	c.JSON(http.StatusOK, rsp)
+}
+
+// ClearResult 清空用户抽奖次数
+func (h *Handler) ClearResult(c *gin.Context) {
+	req := ClearResultReq{}
+	rsp := HttpResponse{
+		Code: constant.Success,
+		Msg:  constant.GetErrMsg(constant.Success),
+	}
+	if err := c.ShouldBind(&req); err != nil {
+		log.Errorf("ClearResult|Error binding:%v", err)
+		rsp.Code = constant.ErrShouldBind
+		rsp.Msg = constant.GetErrMsg(rsp.Code)
+		c.JSON(http.StatusOK, rsp)
+		return
+	}
+	if req.UserID <= 0 {
+		log.Errorf("ClearResult|user_id invalid")
+		rsp.Code = constant.ErrInputInvalid
+		rsp.Msg = constant.GetErrMsg(rsp.Code)
+		c.JSON(http.StatusOK, rsp)
+		return
+	}
+	ctx := context.WithValue(context.Background(), constant.ReqID, utils.NewUuid())
+	if err := h.adminService.ClearResult(ctx); err != nil {
+		log.Errorf("ClearResult|err:%v", err)
+		rsp.Code = constant.ErrInternalServer
+		rsp.Msg = constant.GetErrMsg(rsp.Code)
+		c.JSON(http.StatusOK, rsp)
+	}
+	c.JSON(http.StatusOK, rsp)
+}

@@ -40,3 +40,11 @@ type ImportCouponReq struct {
 type ClearCouponReq struct {
 	UserID uint `json:"user_id"`
 }
+
+type ClearLotteryTimesReq struct {
+	UserID uint `json:"user_id"`
+}
+
+type ClearResultReq struct {
+	UserID uint `json:"user_id"`
+}

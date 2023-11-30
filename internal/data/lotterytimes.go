@@ -87,6 +87,15 @@ func (r *lotteryTimesRepo) Delete(id uint) error {
 	return nil
 }
 
+func (r *lotteryTimesRepo) DeleteAll() error {
+	db := r.data.db
+	if err := db.Exec("DELETE FROM t_lottery_times").Error; err != nil {
+		log.Errorf("lotteryTimesRepo|DeleteAll:%v", err)
+		return fmt.Errorf("lotteryTimesRepo|DeleteAll:%v", err)
+	}
+	return nil
+}
+
 func (r *lotteryTimesRepo) Update(lotteryTimes *biz.LotteryTimes, cols ...string) error {
 	var err error
 	db := r.data.db

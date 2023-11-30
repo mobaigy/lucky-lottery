@@ -13,14 +13,18 @@ import (
 )
 
 type AdminCase struct {
-	couponRepo CouponRepo
-	prizeRepo  PrizeRepo
+	couponRepo       CouponRepo
+	prizeRepo        PrizeRepo
+	lotteryTimesRepo LotteryTimesRepo
+	resultRepo       ResultRepo
 }
 
-func NewAdminCase(pr PrizeRepo, cr CouponRepo) *AdminCase {
+func NewAdminCase(pr PrizeRepo, cr CouponRepo, lr LotteryTimesRepo, rp ResultRepo) *AdminCase {
 	return &AdminCase{
-		couponRepo: cr,
-		prizeRepo:  pr,
+		couponRepo:       cr,
+		prizeRepo:        pr,
+		lotteryTimesRepo: lr,
+		resultRepo:       rp,
 	}
 }
 
@@ -826,4 +830,20 @@ func (a *AdminCase) incrPrizePool(prizeID uint, num int) (int, error) {
 	}
 	log.Infof("AdminCase|incrPrizePool|prize_id=%d, num=%d", prizeID, num)
 	return cnt, nil
+}
+
+func (a *AdminCase) ClearLotteryTimes(ctx context.Context) error {
+	if err := a.lotteryTimesRepo.DeleteAll(); err != nil {
+		log.ErrorContextf(ctx, "adminCase|ClearCoupon err:%v", err)
+		return fmt.Errorf("adminCase|ClearCoupon:%v", err)
+	}
+	return nil
+}
+
+func (a *AdminCase) ClearResult(ctx context.Context) error {
+	if err := a.resultRepo.DeleteAll(); err != nil {
+		log.ErrorContextf(ctx, "adminCase|ClearCoupon err:%v", err)
+		return fmt.Errorf("adminCase|ClearCoupon:%v", err)
+	}
+	return nil
 }

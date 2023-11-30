@@ -202,6 +202,48 @@ func TestClearCoupon(t *testing.T) {
 	t.Logf("rspStr=%s\n", bodystr)
 }
 
+func TestClearLotteryTimes(t *testing.T) {
+	clearLotteryTimesReq := ClearLotteryTimesReq{
+		UserID: 1,
+	}
+	bytesData, err := json.Marshal(&clearLotteryTimesReq)
+	if err != nil {
+		t.Errorf("Error marshalling:%v", err)
+	}
+	t.Logf("req json = %s\n", string(bytesData))
+	req, _ := http.NewRequest("POST", "http://localhost:10080/admin/clear_lottery_times", bytes.NewReader(bytesData))
+	req.Header.Add("Content-Type", "application/json")
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	body, _ := io.ReadAll(resp.Body)
+	bodystr := string(body)
+	if err != nil {
+		t.Errorf("clear lottery times http request err:%v\n", err)
+	}
+	t.Logf("rspStr=%s\n", bodystr)
+}
+
+func TestClearResult(t *testing.T) {
+	clearResultReq := ClearResultReq{
+		UserID: 1,
+	}
+	bytesData, err := json.Marshal(&clearResultReq)
+	if err != nil {
+		t.Errorf("Error marshalling:%v", err)
+	}
+	t.Logf("req json = %s\n", string(bytesData))
+	req, _ := http.NewRequest("POST", "http://localhost:10080/admin/clear_result", bytes.NewReader(bytesData))
+	req.Header.Add("Content-Type", "application/json")
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	body, _ := io.ReadAll(resp.Body)
+	bodystr := string(body)
+	if err != nil {
+		t.Errorf("clear result http request err:%v\n", err)
+	}
+	t.Logf("rspStr=%s\n", bodystr)
+}
+
 func TestLotteryV1(t *testing.T) {
 	lotteryReq := LotteryReq{
 		UserID:   1,
@@ -241,7 +283,29 @@ func TestLotteryV2(t *testing.T) {
 	body, _ := io.ReadAll(resp.Body)
 	bodystr := string(body)
 	if err != nil {
-		t.Errorf("lotteryv1 http request err:%v\n", err)
+		t.Errorf("lotteryv2 http request err:%v\n", err)
+	}
+	t.Logf("rspStr=%s\n", bodystr)
+}
+
+func TestLotteryV3(t *testing.T) {
+	lotteryReq := LotteryReq{
+		UserID:   2,
+		UserName: "lisi",
+		IP:       "192.168.9.10",
+	}
+	bytesData, err := json.Marshal(&lotteryReq)
+	if err != nil {
+		t.Errorf("Error marshalling:%v", err)
+	}
+	req, _ := http.NewRequest("POST", "http://localhost:10080/lottery/v3/get_lucky", bytes.NewReader(bytesData))
+	req.Header.Add("Content-Type", "application/json")
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	body, _ := io.ReadAll(resp.Body)
+	bodystr := string(body)
+	if err != nil {
+		t.Errorf("lotteryv3 http request err:%v\n", err)
 	}
 	t.Logf("rspStr=%s\n", bodystr)
 }

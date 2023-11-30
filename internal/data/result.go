@@ -78,6 +78,15 @@ func (r *resultRepo) Delete(id uint) error {
 	return nil
 }
 
+func (r *resultRepo) DeleteAll() error {
+	db := r.data.db
+	if err := db.Exec("DELETE FROM t_result").Error; err != nil {
+		log.Errorf("resultRepo|DeleteAll:%v", err)
+		return fmt.Errorf("resultRepo|DeleteAll:%v", err)
+	}
+	return nil
+}
+
 func (r *resultRepo) Update(result *biz.Result, cols ...string) error {
 	db := r.data.db
 	var err error

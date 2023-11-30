@@ -27,6 +27,7 @@ type ResultRepo interface {
 	CountAll() (int64, error)
 	Create(result *Result) error
 	Delete(id uint) error
+	DeleteAll() error
 	Update(result *Result, cols ...string) error
 	GetFromCache(id uint) (*Result, error)
 }

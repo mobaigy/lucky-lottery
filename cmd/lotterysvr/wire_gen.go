@@ -45,7 +45,7 @@ func wireApp(confServer *conf.Server, confData *conf.Data) (*kratos.App, func(),
 	lotteryCase := biz.NewLotteryCase(prizeRepo, couponRepo, blackUserRepo, blackIpRepo, resultRepo, transaction)
 	lotteryTimesRepo := data.NewLotteryTimesRepo(dataData)
 	limitCase := biz.NewLimitCase(blackUserRepo, blackIpRepo, lotteryTimesRepo, transaction)
-	adminCase := biz.NewAdminCase(prizeRepo, couponRepo)
+	adminCase := biz.NewAdminCase(prizeRepo, couponRepo, lotteryTimesRepo, resultRepo)
 	lotteryService := service.NewLotteryService(lotteryCase, limitCase, adminCase)
 	grpcServer := server.NewGRPCServer(confServer, lotteryService)
 	adminService := service.NewAdminService(adminCase)
