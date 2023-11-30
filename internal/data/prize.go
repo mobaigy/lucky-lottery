@@ -153,7 +153,6 @@ func (r *prizeRepo) DeleteWithCache(id uint) error {
 func (r *prizeRepo) Update(prize *biz.Prize, cols ...string) error {
 	db := r.data.db
 	var err error
-	fmt.Printf("prizeRepo|Update=%+v\n", prize)
 	if len(cols) == 0 {
 		err = db.Model(prize).Updates(prize).Error
 	} else {
