@@ -724,7 +724,7 @@ func (a *AdminCase) ResetAllPrizePlan() {
 }
 
 func (a *AdminCase) FillAllPrizePool() {
-	//log.Infof("FillAllPrizePool!!!!")
+	log.Infof("FillAllPrizePool!!!!")
 	totalNum, err := a.fillPrizePool()
 	if err != nil {
 		log.Errorf("FillAllPrizePool err:%v", err)
@@ -765,7 +765,6 @@ func (a *AdminCase) fillPrizePool() (int, error) {
 		index := 0
 		prizeNum := 0
 		for i, prizePlanInfo := range prizePlanList {
-			//log.Infof("fillPrizePool|prize_id=%d\n, prizePlanInfo=%+v", prize.Id, prizePlanInfo)
 			t, err := utils.ParseTime(prizePlanInfo.Time)
 			if err != nil {
 				log.Errorf("FillPrizePool|ParseTime err:%v", err)
@@ -774,6 +773,7 @@ func (a *AdminCase) fillPrizePool() (int, error) {
 			if t.After(now) {
 				break
 			}
+			//log.Infof("fillPrizePool|prize_id=%d\n", prize.Id, prizePlanInfo)
 			// 该类奖品中，之前没有发放的奖品数量都要放入奖品池
 			prizeNum += prizePlanInfo.Num
 			index = i + 1
@@ -805,7 +805,7 @@ func (a *AdminCase) fillPrizePool() (int, error) {
 			}
 		}
 		if totalNum > 0 {
-			// 将更新后的数据加载到缓存中
+			// totalNum>0,说明有奖品被填充到奖品池中，有奖品的发奖计划发生了改变，需要将更新后的数据加载到缓存中
 			_, err = a.GetPrizeListWithCache(context.Background())
 			if err != nil {
 				log.Errorf("FillPrizePool|GetPrizeListWithCache err:%v", err)
@@ -824,5 +824,6 @@ func (a *AdminCase) incrPrizePool(prizeID uint, num int) (int, error) {
 		log.Errorf("AdminCase|incrPrizePool|%v", err)
 		return 0, fmt.Errorf("AdminCase|incrPrizePool|%v", err)
 	}
+	log.Infof("AdminCase|incrPrizePool|prize_id=%d, num=%d", prizeID, num)
 	return cnt, nil
 }

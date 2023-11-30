@@ -278,7 +278,7 @@ func (r *prizeRepo) SetAllByCache(prizeList []*biz.Prize) error {
 			prizeMap["PrizeProfile"] = prize.PrizeProfile
 			prizeMap["BeginTime"] = utils.FormatFromUnixTime(prize.BeginTime.Unix())
 			prizeMap["EndTime"] = utils.FormatFromUnixTime(prize.EndTime.Unix())
-			// prizeMap["PrizePlan"] = prize.PrizePlan
+			prizeMap["PrizePlan"] = prize.PrizePlan
 			prizeMap["PrizeBegin"] = utils.FormatFromUnixTime(prize.PrizeBegin.Unix())
 			prizeMap["PrizeEnd"] = utils.FormatFromUnixTime(prize.PrizeEnd.Unix())
 			prizeMap["SysStatus"] = prize.SysStatus

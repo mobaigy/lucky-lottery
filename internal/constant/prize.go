@@ -35,6 +35,6 @@ const (
 	UserCacheKeyPrefix      = "black_user_info_"
 	IpCacheKeyPrefix        = "black_ip_info_"
 	UserLotteryDayNumPrefix = "user_lottery_day_num_"
-	PrizePoolCacheKey       = "prize_pool_"
+	PrizePoolCacheKey       = "prize_pool"
 	PrizeCouponCacheKey     = "prize_coupon_"
 )
