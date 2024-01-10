@@ -3,12 +3,12 @@ package service
 import (
 	"context"
 	"fmt"
-	pb "github.com/bitstormhub/bitstorm/lotterysvr/api/lottery/v1"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/biz"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/constant"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/utils"
-	"github.com/bitstormhub/bitstorm/pkg/middlewares/lock"
-	"github.com/bitstormhub/bitstorm/pkg/middlewares/log"
+	"github.com/BitofferHub/lotterysvr/internal/biz"
+	"github.com/BitofferHub/lotterysvr/internal/constant"
+	"github.com/BitofferHub/lotterysvr/internal/utils"
+	"github.com/BitofferHub/pkg/middlewares/lock"
+	"github.com/BitofferHub/pkg/middlewares/log"
+	pb "github.com/BitofferHub/proto_center/api/lotterysvr/v1"
 )
 
 func (l *LotteryService) LotteryV3(ctx context.Context, req *pb.LotteryReq) (*pb.LotteryRsp, error) {

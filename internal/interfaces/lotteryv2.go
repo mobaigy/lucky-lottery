@@ -2,10 +2,10 @@ package interfaces
 
 import (
 	"context"
-	pb "github.com/bitstormhub/bitstorm/lotterysvr/api/lottery/v1"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/constant"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/utils"
-	"github.com/bitstormhub/bitstorm/pkg/middlewares/log"
+	"github.com/BitofferHub/lotterysvr/internal/constant"
+	"github.com/BitofferHub/lotterysvr/internal/utils"
+	"github.com/BitofferHub/pkg/middlewares/log"
+	pb "github.com/BitofferHub/proto_center/api/lotterysvr/v1"
 	"github.com/gin-gonic/gin"
 	"net/http"
 )

@@ -1,8 +1,8 @@
 package service
 
 import (
-	pb "github.com/bitstormhub/bitstorm/lotterysvr/api/lottery/v1"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/biz"
+	"github.com/BitofferHub/lotterysvr/internal/biz"
+	pb "github.com/BitofferHub/proto_center/api/lotterysvr/v1"
 	"github.com/google/wire"
 )
 

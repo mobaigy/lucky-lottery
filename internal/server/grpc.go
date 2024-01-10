@@ -1,9 +1,9 @@
 package server
 
 import (
-	v1 "github.com/bitstormhub/bitstorm/lotterysvr/api/lottery/v1"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/conf"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/service"
+	"github.com/BitofferHub/lotterysvr/internal/conf"
+	"github.com/BitofferHub/lotterysvr/internal/service"
+	v1 "github.com/BitofferHub/proto_center/api/lotterysvr/v1"
 	mmd "github.com/go-kratos/kratos/v2/middleware/metadata"
 	"github.com/go-kratos/kratos/v2/middleware/recovery"
 	"github.com/go-kratos/kratos/v2/transport/grpc"

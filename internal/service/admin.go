@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 	"fmt"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/biz"
-	"github.com/bitstormhub/bitstorm/pkg/middlewares/log"
+	"github.com/BitofferHub/lotterysvr/internal/biz"
+	"github.com/BitofferHub/pkg/middlewares/log"
 )
 
 // AddPrize 添加奖品

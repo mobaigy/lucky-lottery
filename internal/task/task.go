@@ -2,9 +2,9 @@ package task
 
 import (
 	"context"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/conf"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/service"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/utils"
+	"github.com/BitofferHub/lotterysvr/internal/conf"
+	"github.com/BitofferHub/lotterysvr/internal/service"
+	"github.com/BitofferHub/lotterysvr/internal/utils"
 	"github.com/google/wire"
 	"time"
 )

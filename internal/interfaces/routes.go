@@ -3,8 +3,8 @@
 package interfaces
 
 import (
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/service"
-	engine "github.com/bitstormhub/bitstorm/pkg/middlewares/gin"
+	"github.com/BitofferHub/lotterysvr/internal/service"
+	engine "github.com/BitofferHub/pkg/middlewares/gin"
 	"github.com/gin-gonic/gin"
 )
 

@@ -3,7 +3,7 @@ package task
 import (
 	"context"
 	"fmt"
-	"github.com/bitstormhub/bitstorm/pkg/middlewares/lock"
+	"github.com/BitofferHub/pkg/middlewares/lock"
 	cronpkg "github.com/robfig/cron/v3"
 	"time"
 )

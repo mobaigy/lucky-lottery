@@ -3,12 +3,12 @@ package service
 import (
 	"context"
 	"fmt"
-	pb "github.com/bitstormhub/bitstorm/lotterysvr/api/lottery/v1"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/biz"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/constant"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/utils"
-	"github.com/bitstormhub/bitstorm/pkg/middlewares/lock"
-	"github.com/bitstormhub/bitstorm/pkg/middlewares/log"
+	"github.com/BitofferHub/lotterysvr/internal/biz"
+	"github.com/BitofferHub/lotterysvr/internal/constant"
+	"github.com/BitofferHub/lotterysvr/internal/utils"
+	"github.com/BitofferHub/pkg/middlewares/lock"
+	"github.com/BitofferHub/pkg/middlewares/log"
+	pb "github.com/BitofferHub/proto_center/api/lotterysvr/v1"
 )
 
 func (l *LotteryService) LotteryV1(ctx context.Context, req *pb.LotteryReq) (*pb.LotteryRsp, error) {
@@ -39,7 +39,7 @@ func (l *LotteryService) LotteryV1(ctx context.Context, req *pb.LotteryReq) (*pb
 	lockKey := fmt.Sprintf(constant.LotteryLockKeyPrefix+"%d", userID)
 	lock1 := lock.NewRedisLock(lockKey, lock.WithExpireSeconds(5), lock.WithWatchDogMode())
 
-	// 1. 用户抽奖分布式锁定,防重入
+	// 1. 用户抽奖分布式锁定,防止同一个用户同一时间抽奖抽奖多次
 	if err := lock1.Lock(ctx); err != nil {
 		rsp.CommonRsp.Code = int32(ErrInternalServer)
 		log.ErrorContextf(ctx, "LotteryHandler|Process:%v", err)

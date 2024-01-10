@@ -2,9 +2,9 @@ package interfaces
 
 import (
 	"context"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/constant"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/utils"
-	"github.com/bitstormhub/bitstorm/pkg/middlewares/log"
+	"github.com/BitofferHub/lotterysvr/internal/constant"
+	"github.com/BitofferHub/lotterysvr/internal/utils"
+	"github.com/BitofferHub/pkg/middlewares/log"
 	"github.com/gin-gonic/gin"
 	"net/http"
 )

@@ -1,8 +1,8 @@
 package interfaces
 
 import (
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/biz"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/constant"
+	"github.com/BitofferHub/lotterysvr/internal/biz"
+	"github.com/BitofferHub/lotterysvr/internal/constant"
 )
 
 // HttpResponse http独立请求返回结构体,这个通用的，不需要修改

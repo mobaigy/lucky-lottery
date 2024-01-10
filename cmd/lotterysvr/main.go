@@ -2,13 +2,13 @@ package main
 
 import (
 	"flag"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/conf"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/task"
-	"github.com/bitstormhub/bitstorm/pkg/middlewares/discovery"
-	"github.com/bitstormhub/bitstorm/pkg/middlewares/log"
+	"github.com/BitofferHub/lotterysvr/internal/conf"
+	"github.com/BitofferHub/lotterysvr/internal/task"
+	"github.com/BitofferHub/pkg/middlewares/discovery"
+	"github.com/BitofferHub/pkg/middlewares/log"
+	"github.com/go-kratos/kratos/v2"
 	"os"
 
-	"github.com/go-kratos/kratos/v2"
 	"github.com/go-kratos/kratos/v2/config"
 	"github.com/go-kratos/kratos/v2/config/file"
 	"github.com/go-kratos/kratos/v2/transport/grpc"

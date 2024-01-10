@@ -3,9 +3,9 @@ package biz
 import (
 	"context"
 	"fmt"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/constant"
-	"github.com/bitstormhub/bitstorm/pkg/middlewares/lock"
-	"github.com/bitstormhub/bitstorm/pkg/middlewares/log"
+	"github.com/BitofferHub/lotterysvr/internal/constant"
+	"github.com/BitofferHub/pkg/middlewares/lock"
+	"github.com/BitofferHub/pkg/middlewares/log"
 	"strconv"
 	"strings"
 	"time"
@@ -99,10 +99,10 @@ func (l *LotteryCase) GiveOutPrizeWithCache(ctx context.Context, prizeID int) (b
 		return false, nil
 	}
 	// 扣减库存成功
-	// if err = l.prizeRepo.UpdateByCache(&model.Prize{Id: uint(prizeID)}); err != nil {
-	//	log.ErrorContextf(ctx, "LotteryCase|GiveOutPrize|UpdateByCache err:%v", err)
-	//	return false, fmt.Errorf("LotteryCase|GiveOutPrize|UpdateByCache:%v", err)
-	// }
+	if err = l.prizeRepo.UpdateByCache(&Prize{Id: uint(prizeID)}); err != nil {
+		log.ErrorContextf(ctx, "LotteryCase|GiveOutPrize|UpdateByCache err:%v", err)
+		return false, fmt.Errorf("LotteryCase|GiveOutPrize|UpdateByCache:%v", err)
+	}
 
 	return true, nil
 }
@@ -230,7 +230,7 @@ func (l *LotteryCase) PrizeCouponDiff(ctx context.Context, prizeID int) (string,
 	return coupon.Code, nil
 }
 
-// PrizeCouponDiffWithCache 带缓存的优惠券发奖，从缓存中拿出一个优惠券,要用缓存的话，需要再项目启动的时候将优惠券导入到缓存
+// PrizeCouponDiffWithCache 带缓存的优惠券发奖，从缓存中拿出一个优惠券,要用缓存的话，需要项目启动的时候将优惠券导入到缓存
 func (l *LotteryCase) PrizeCouponDiffWithCache(ctx context.Context, prizeID int) (string, error) {
 	code, err := l.couponRepo.GetNextUsefulCouponFromCache(prizeID)
 	if err != nil {

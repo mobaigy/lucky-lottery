@@ -2,10 +2,10 @@ package data
 
 import (
 	"context"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/biz"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/conf"
-	"github.com/bitstormhub/bitstorm/pkg/middlewares/cache"
-	"github.com/bitstormhub/bitstorm/pkg/middlewares/gormcli"
+	"github.com/BitofferHub/lotterysvr/internal/biz"
+	"github.com/BitofferHub/lotterysvr/internal/conf"
+	"github.com/BitofferHub/pkg/middlewares/cache"
+	"github.com/BitofferHub/pkg/middlewares/gormcli"
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/google/wire"
 	"gorm.io/gorm"

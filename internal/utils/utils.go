@@ -7,7 +7,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/constant"
+	"github.com/BitofferHub/lotterysvr/internal/constant"
 	"github.com/golang-jwt/jwt"
 	uuid2 "github.com/google/uuid"
 	"math/rand"

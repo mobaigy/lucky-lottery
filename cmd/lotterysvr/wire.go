@@ -5,14 +5,13 @@
 package main
 
 import (
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/biz"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/conf"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/data"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/interfaces"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/server"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/service"
-	"github.com/bitstormhub/bitstorm/lotterysvr/internal/task"
-	"github.com/go-kratos/kratos/v2"
+	"github.com/BitofferHub/lotterysvr/internal/biz"
+	"github.com/BitofferHub/lotterysvr/internal/conf"
+	"github.com/BitofferHub/lotterysvr/internal/data"
+	"github.com/BitofferHub/lotterysvr/internal/interfaces"
+	"github.com/BitofferHub/lotterysvr/internal/server"
+	"github.com/BitofferHub/lotterysvr/internal/service"
+	"github.com/BitofferHub/lotterysvr/internal/task"
 	"github.com/google/wire"
 )
 
