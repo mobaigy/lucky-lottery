@@ -4,7 +4,7 @@ go 1.20
 
 require (
 	github.com/BitofferHub/pkg v1.0.2
-	github.com/BitofferHub/proto_center v1.0.4
+	github.com/BitofferHub/proto_center v1.0.6
 	github.com/gin-gonic/gin v1.9.1
 	github.com/go-kratos/kratos/v2 v2.7.2
 	github.com/go-sql-driver/mysql v1.7.1

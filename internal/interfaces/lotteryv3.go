@@ -8,6 +8,7 @@ import (
 	pb "github.com/BitofferHub/proto_center/api/lotterysvr/v1"
 	"github.com/gin-gonic/gin"
 	"net/http"
+	"strconv"
 )
 
 func (h *Handler) LotteryV3(c *gin.Context) {
@@ -20,6 +21,11 @@ func (h *Handler) LotteryV3(c *gin.Context) {
 		rsp.Msg = constant.GetErrMsg(rsp.Code)
 		c.JSON(http.StatusOK, rsp)
 		return
+	}
+	userIDStr := c.Request.Header.Get(constant.UserID)
+	userID, err := strconv.Atoi(userIDStr)
+	if err != nil {
+		req.UserID = uint(userID)
 	}
 	h.lotteryV3(&req, &rsp)
 	c.JSON(http.StatusOK, rsp)

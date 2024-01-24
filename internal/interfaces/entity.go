@@ -7,9 +7,10 @@ import (
 
 // HttpResponse http独立请求返回结构体,这个通用的，不需要修改
 type HttpResponse struct {
-	Code constant.ErrCode `json:"code"`
-	Msg  string           `json:"msg"`
-	Data interface{}      `json:"data"`
+	Code   constant.ErrCode `json:"code"`
+	Msg    string           `json:"msg"`
+	Data   interface{}      `json:"data"`
+	UserID uint32           `json:"user_id"`
 }
 
 type LotteryReq struct {

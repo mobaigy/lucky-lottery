@@ -14,7 +14,7 @@ import (
 )
 
 func TestAddPrizeList(t *testing.T) {
-	//client := &http.Client{}
+	client := &http.Client{}
 	addPrize1 := biz.ViewPrize{
 		Title:     "iphone",
 		Img:       "https://p0.ssl.qhmsg.com/t016ff98b934914aca6.png",
@@ -68,15 +68,15 @@ func TestAddPrizeList(t *testing.T) {
 		t.Errorf("Error marshalling:%v", err)
 	}
 	t.Logf("req json = %s\n", string(bytesData))
-	//req, _ := http.NewRequest("POST", "http://localhost:10080/admin/add_prize_list", bytes.NewReader(bytesData))
-	//req.Header.Add("Content-Type", "application/json")
-	//resp, err := client.Do(req)
-	//body, _ := io.ReadAll(resp.Body)
-	//bodystr := string(body)
-	//if err != nil {
-	//	t.Errorf("add prize list http request err:%v\n", err)
-	//}
-	//t.Logf("rspStr=%s\n", bodystr)
+	req, _ := http.NewRequest("POST", "http://localhost:10080/admin/add_prize_list", bytes.NewReader(bytesData))
+	req.Header.Add("Content-Type", "application/json")
+	resp, err := client.Do(req)
+	body, _ := io.ReadAll(resp.Body)
+	bodystr := string(body)
+	if err != nil {
+		t.Errorf("add prize list http request err:%v\n", err)
+	}
+	t.Logf("rspStr=%s\n", bodystr)
 
 }
 
@@ -114,7 +114,7 @@ func TestImportCoupon(t *testing.T) {
 	}
 	couponCode := strings.Trim(codeStr, "\n")
 	couponInfo := biz.ViewCouponInfo{
-		PrizeId:    73,
+		PrizeId:    4,
 		Code:       couponCode,
 		SysCreated: time.Time{},
 		SysUpdated: time.Time{},

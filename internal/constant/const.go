@@ -10,6 +10,11 @@ const (
 	SysTimeFormatShort = "2006-01-02"
 )
 
+const (
+	TraceID = "Trace-ID"
+	UserID  = "User-ID"
+)
+
 // 奖品状态
 const (
 	PrizeStatusNormal = 1 // 正常

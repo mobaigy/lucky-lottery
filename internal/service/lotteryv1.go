@@ -14,8 +14,9 @@ import (
 func (l *LotteryService) LotteryV1(ctx context.Context, req *pb.LotteryReq) (*pb.LotteryRsp, error) {
 	rsp := &pb.LotteryRsp{
 		CommonRsp: &pb.CommonRspInfo{
-			Code: int32(Success),
-			Msg:  GetErrMsg(Success),
+			Code:   int32(Success),
+			Msg:    GetErrMsg(Success),
+			UserId: req.UserId,
 		},
 	}
 	defer func() {
